@@ -5,8 +5,8 @@ A minimal open-source Saturn VPN client for **Apple Silicon** and **Intel** Macs
 ## Install
 
 1. Open the [macOS Client Releases page](https://github.com/sartun-vpn/saturn-client-macos/releases/latest).
-2. Download the archive matching your Mac (Apple Silicon or Intel) and verify its SHA-256 against the release's `SHA256SUMS.txt`.
-3. Unpack it and move the app to Applications.
+2. Download the `.dmg` matching your Mac (Apple Silicon or Intel) and verify its SHA-256 against the release's `SHA256SUMS.txt`.
+3. Open the disk image, drag **Saturn.app** to **Applications**, and launch it. Portable `.zip` archives of the same app bundles are also published.
 
 Release builds may be ad-hoc signed rather than Developer ID notarized. On first launch, either right-click the app → **Open**, or clear the quarantine attribute after verifying the checksum:
 
