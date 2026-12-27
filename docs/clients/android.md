@@ -1,27 +1,57 @@
-# Android Client (`saturn-client-android` `v2.0.0`)
+# Android Client (`saturn-client-android`)
 
-An open-source native Android VPN client built with **.NET 10 for Android**, Android `VpnService`, and the upstream **Saturn Android SDK** (`libsaturn_android.so` v1.3.0, Apache-2.0).
+An open-source native Android VPN client built with **.NET 10 for Android** and Android `VpnService`, powered by the shared SATURN engine (`libsaturn_android.so` via JNI). Current source version: **2.0.0**.
 
-## Installation
+## Install
 
-Download signed releases from [GitHub Releases](https://github.com/saturn-vpn/saturn-client-android/releases/latest) and verify `SHA256SUMS.txt`:
+1. Open the [Android Client Releases page](https://github.com/sartun-vpn/saturn-client-android/releases/latest).
+2. Download the asset matching your device (ARM64 phones/tablets or x86_64 emulators) and verify its SHA-256 against the release's `SHA256SUMS.txt`.
+3. If Google Play is unavailable in your region, install the signed APK from the release and allow installation from that source when Android asks.
 
-- `saturn-client-android-arm64.apk` — phones and tablets (ARM64)
-- `saturn-client-android-x64.apk` — x86_64 emulators
-- `saturn-client-android-arm64.aab` — Google Play App Bundle
+Release notes list signing status and checksums. Current source version is 2.0.0.
 
-Release APKs/AABs are signed in CI with a persistent release keystore and verified with `apksigner verify`.
+## Connect with a share link
 
-## Key Features & Fixes in `v2.0.0`
+1. Open the link from your server owner (`https://<host>/s/<token>`). In the browser, tap **Open in Saturn**; the app opens and asks to add the profile.
+2. Or copy the link and paste it in the app's add-server screen. The app also accepts `saturn://v1?sub=...` and direct `saturn://v1?...` links.
+3. Tap **Connect** and approve Android's VPN connection request.
 
-- **Android Keystore Encryption:** `AndroidKeystoreBridge` uses `AndroidKeyStore` (AES-256-GCM) to wrap a persistent 32-byte master key in `MODE_PRIVATE` `SharedPreferences`, ensuring saved passwords and subscriptions persist securely across restarts.
-- **Foreground Service Compliance (Android 12–14+):** `SaturnVpnService` calls `startForeground` with `FOREGROUND_SERVICE_TYPE_SPECIAL_USE` on API 34+ *before* inspecting config on Always-On restarts, avoiding `ForegroundServiceDidNotStartInTimeException`.
-- **Credential Hygiene:** Strips `Password` before persisting reconnect metadata and clears it completely on `ACTION_STOP` or `onRevoke()`.
-- **Network Controls:** Respects `AllowIpv6` and `KillSwitch` (`setMetered(false)` on API 29+), uses neutral fallback DNS (`1.1.1.1` / `1.0.0.1`), and protects engine sockets via `VpnService.protect()`.
-- **5-Tab Native UI:** `Home`, `Servers` (long-press `AlertDialog` delete), `Routing`, `Logs`, and `Settings` (Theme, Kill Switch, Engine info, dynamic version). Persistent floating dock with TalkBack `ContentDescription`, density-independent sizing, adaptive launcher icons, custom notification vector, `POSATURN_NOTIFICATIONS` runtime request (API 33+), and proper `KineticOrbView` animator cleanup.
-- **Deep Links:** Accepts both `saturn://`, `saturn://`, and `saturn://` via `VIEW` intent filter (`singleTask`).
-- **TUN-only Backend:** `AndroidVpnBackend.SupportsProxyMode => false`.
+Opening the same link again refreshes the existing profile instead of creating a duplicate. Subscription refresh applies server address, password, and certificate changes automatically. If the link is disabled or revoked (`401`/`403`/`404`/`410`), the app marks the subscription revoked and blocks connection; during a temporary network outage it keeps using the cached profile.
 
-## CI & Emulator E2E
+## Features
 
-GitHub Actions builds/tests the portable layer, compiles and signs ARM64/x64 APKs + AAB, and runs an Android Emulator E2E workflow (`emulator-e2e.yml`) routing real HTTP traffic through `tun0` to a live Saturn v1.3.1 endpoint.
+- **Android Keystore encryption:** a hardware-backed (where available) AES-256-GCM key wraps a persistent 32-byte master key in private shared preferences, protecting saved passwords and subscriptions across restarts.
+- **Foreground service compliance:** `SaturnVpnService` calls `startForeground` with the appropriate foreground-service type before inspecting config on Always-On restarts. Android 13+ may ask for the `POST_NOTIFICATIONS` permission.
+- **Credential hygiene:** reconnect metadata strips the VPN password; it is cleared on stop or revocation.
+- **Network controls:** IPv6 toggle, kill switch, neutral fallback DNS (`1.1.1.1` / `1.0.0.1`), and socket protection via `VpnService.protect()`.
+- **Native UI:** Home, Servers, Routing, Logs, and Settings tabs; long-press delete; TalkBack labels; adaptive launcher icons; dark/light themes and notification controls.
+- **Deep links:** share links and `saturn://v1` links are handled through the `VIEW` intent filter (`singleTask`).
+- **TUN-only backend:** Android uses `VpnService`; the desktop proxy mode is not exposed on Android.
+
+## Build the native engine
+
+Installable APK/AAB builds need `libsaturn_android.so`, built from `saturn/crates/saturn-ffi` (SATURN v1.0.0). The libraries are generated locally and are not committed to the repository.
+
+Prerequisites: a `saturn` checkout next to this repository (`../saturn`) or `SATURN_SRC=/path/to/saturn`, the Android NDK (found via `ANDROID_NDK_HOME` / `ANDROID_NDK_ROOT`, or the latest `$ANDROID_HOME/ndk/*` / `$ANDROID_SDK_ROOT/ndk/*`), Rust with the Android targets, and `cargo-ndk`:
+
+```bash
+# sibling saturn checkout next to this repo, or set SATURN_SRC=/path/to/saturn
+git clone https://github.com/sartun-vpn/saturn.git ../saturn
+
+rustup target add aarch64-linux-android x86_64-linux-android
+cargo install cargo-ndk --locked
+
+bash scripts/build-native.sh              # release: arm64-v8a + x86_64
+# bash scripts/build-native.sh --debug    # faster debug build for the emulator
+```
+
+The script runs `cargo ndk --platform 24` for `arm64-v8a` and `x86_64`, renames the resulting `libsaturn_ffi.so` to `libsaturn_android.so`, and verifies both outputs are non-empty. Outputs:
+
+- `src/Saturn.Android.App/libs/saturn/arm64-v8a/libsaturn_android.so`
+- `src/Saturn.Android.App/libs/saturn/x86_64/libsaturn_android.so`
+
+CI checks out `saturn` at `v1.0.0`, runs `scripts/build-native.sh`, and verifies that `libsaturn_android.so` is packaged in both APKs and the AAB. Native engine builds are not performed on Windows; run them on Linux/macOS or rely on CI.
+
+## CI and emulator E2E
+
+GitHub Actions builds the native engine, tests the portable layer, compiles and signs release APKs/AABs, and runs an emulator end-to-end workflow that routes HTTP traffic through `tun0` to a live Saturn endpoint. [Releases](https://github.com/sartun-vpn/saturn-client-android/releases)

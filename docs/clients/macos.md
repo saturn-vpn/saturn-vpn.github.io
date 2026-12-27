@@ -1,34 +1,41 @@
-# macOS Client (`saturn-client-macos` `v2.0.0`)
+# macOS Client (`saturn-client-macos`)
 
-A minimal open-source VPN client for **Apple Silicon** and **Intel** Macs built with **Avalonia 11** and **.NET 10**.
+A minimal open-source Saturn VPN client for **Apple Silicon** and **Intel** Macs built with **Avalonia 11** and **.NET 10**. Current source version: **2.0.0**.
 
-## Installation & Gatekeeper
+## Install
 
-Download the archive for your Mac from [GitHub Releases](https://github.com/saturn-vpn/saturn-client-macos/releases/latest) and verify its SHA-256 against `SHA256SUMS.txt`:
+1. Open the [macOS Client Releases page](https://github.com/sartun-vpn/saturn-client-macos/releases/latest).
+2. Download the archive matching your Mac (Apple Silicon or Intel) and verify its SHA-256 against the release's `SHA256SUMS.txt`.
+3. Unpack it and move the app to Applications.
 
-- `saturn-client-macos-osx-arm64.zip` — Apple Silicon (M1–M4)
-- `saturn-client-macos-osx-x64.zip` — Intel
-
-Current bundles are ad-hoc signed (not Developer ID notarized). On first launch, either right-click `Saturn.app` → **Open**, or remove the quarantine attribute:
+Release builds may be ad-hoc signed rather than Developer ID notarized. On first launch, either right-click the app → **Open**, or clear the quarantine attribute after verifying the checksum:
 
 ```bash
 xattr -dr com.apple.quarantine Saturn.app
 ```
 
-## Features & Platform Adapters
+## Connect with a share link
 
-- **Keychain Vault (`MacSecretProtector`):** AES-256-GCM envelope keys stored in macOS Keychain via `security -i` stdin (secrets are never passed via `-w` argv).
-- **System Proxy (`MacSystemProxy`):** Captures and restores HTTP, HTTPS, SOCKS, and `proxybypassdomains` across active network services via `networksetup`.
-- **TUN Elevation (`MacPrivilegeService`):** POSIX-quoted `osascript` elevation preserving `STUI_HOME` so root instances still access user profiles.
-- **Deep Links:** Handles both `saturn://`, `saturn://`, and `saturn://` via `CFBundleURLTypes` and Avalonia `IActivatableLifetime.Activated` plus CLI arguments.
-- **Process & Traffic Adapters:** `lsof`-based owner lookup (excluding own PID) and `netstat -ibn` counter parsing supporting both 10-column `utun` and 11-column formats.
-- **Launch at Login:** `~/Library/LaunchAgents/org.saturn.ui.plist` (written only when toggled by the user).
-- **UI:** 5 tabs (`Home`, `Servers`, `Routing`, `Logs`, `Settings`), VSync kinetic kinetic orb (paused when hidden), real modal Avalonia dialogs & file pickers, server deletion, dark/light themes, and bundled `AppIcon.icns`.
+1. Open the link from your server owner (`https://<host>/s/<token>`), or copy it.
+2. Add it in Saturn by pasting the link; the app also accepts `saturn://v1?sub=...` and direct `saturn://v1?...` links, TOML files, clipboard content, and subscription JSON.
+3. Tap the central orb to **Connect** and approve the VPN permission on first use.
 
-## Data Storage
+Opening the same share link again updates the existing profile without duplicates. Subscription refresh applies address, password, and certificate changes under the same URL. If the owner disabled or revoked the link (`401`/`403`/`404`/`410`), the app marks the subscription revoked and blocks connection; during a temporary network outage it keeps using the cached profile.
 
-Data lives in `~/Library/Application Support/Saturn` (override via `STUI_HOME`).
+## Features and platform adapters
 
-## Verified in CI
+- **Keychain vault:** AES-256-GCM envelope keys stored in macOS Keychain via `security -i` stdin (secrets are never passed via `-w` argv).
+- **System proxy:** captures and restores HTTP, HTTPS, SOCKS, and `proxybypassdomains` across active network services via `networksetup`.
+- **TUN elevation:** POSIX-quoted privilege elevation preserving `SATURN_HOME` so the elevated helper uses the same profile store.
+- **Deep links:** handles share links and `saturn://v1` deep links through `CFBundleURLTypes` and application activation, plus CLI arguments.
+- **Networking helpers:** `lsof`-based process owner lookup and `netstat -ibn` traffic counters.
+- **Launch at login:** `~/Library/LaunchAgents/org.saturn.ui.plist` (written only when toggled by the user).
+- **UI:** five tabs (Home, Servers, Routing, Logs, Settings), dark/light themes, server deletion, and native dialogs.
 
-Every push to `main` builds both `arm64` and `x64` `.app` bundles, verifies `AppIcon.icns` and bundled `saturn-client` (`v1.3.0`), and runs `scripts/e2e-test.sh` against a live Saturn v1.3.1 endpoint.
+## Data storage
+
+Data lives in `~/Library/Application Support/Saturn`. Set `SATURN_HOME` to override the data root for portable or automated runs.
+
+## Build and CI
+
+Every push to `main` builds both Apple Silicon and Intel app bundles and runs unit tests plus live-endpoint end-to-end checks. Release files and checksums are attached to the [Releases page](https://github.com/sartun-vpn/saturn-client-macos/releases).

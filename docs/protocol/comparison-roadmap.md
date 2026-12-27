@@ -1,21 +1,41 @@
 # Comparison & Roadmap
 
-## Protocol Comparison
+## Protocol comparison
 
-| Property | SATURN (`v0.3.0`) | Saturn (`v1.3`) | WireGuard | Shadowsocks / VLESS |
-| --- | --- | --- | --- | --- |
-| Primary transport | QUIC v1 (UDP) + TLS 1.3 | HTTP/2 & HTTP/3 over TLS | Raw UDP (Noise_IK) | TCP/UDP/WS/gRPC/XHTTP |
-| Authentication | TLS-bound Ed25519 + Grants | Basic / Proxy auth | Static Curve25519 keys | PSK / UUID |
-| Replay protection | Nonce cache + clock skew | TLS 1.3 | Anti-replay window | AEAD salt/timestamp |
-| Browser/HTTPS look | ALPN `saturn/1` (HTTP/3 decoy planned) | Standard HTTP/2 & HTTP/3 | Distinctive UDP header | Configurable TLS/REALITY |
-| Egress SSRF ACL | Built-in default-on | Configurable | OS routing | Policy config |
-| Language / runtime | Rust (`quinn`, `rustls`/`ring`) | C++ / Rust SDKs | Kernel / Go / Rust | Go / Rust |
+| Property | SATURN (`v1.0.0`) | WireGuard | Shadowsocks / VLESS |
+| --- | --- | --- | --- |
+| Primary transport | QUIC/HTTP3 over UDP + TCP/TLS 1.3 HTTP/2 fallback | Raw UDP (Noise_IK) | TCP/UDP/WS/gRPC/XHTTP |
+| Authentication | TLS 1.3 channel-bound Ed25519 + one-use enrollment grants + device policy | Static Curve25519 keys | PSK / UUID |
+| Replay protection | Bounded nonce cache + clock skew + consumed grant tracking | Anti-replay window | AEAD salt/timestamp |
+| Browser/HTTPS look | Browser-like ALPN (`h3`/`h2`) + active-probe HTTP/1.1/H2/H3 decoy responder | Distinctive UDP header | Configurable TLS/REALITY |
+| Client proxy surface | SOCKS5 TCP/UDP ASSOCIATE, HTTP CONNECT, TUN (Wintun / `tun_fd`) | OS routing / external tools | Client-dependent |
+| Egress SSRF ACL | Default-on (`--allow-private` opt-out) | OS routing | Policy config |
+| Language / runtime | Rust (`quinn`, `rustls`/`ring`) | Kernel / Go / Rust | Go / Rust |
 
-## Milestones
+## What SATURN borrows
 
-- **M0 — Core Framing & Spec (Done):** 8-byte datagram header, control stream framing, Ed25519 enrollment grants, replay cache.
-- **M1 — TLS 1.3 Channel-Bound Handshake (Done):** `saturn-auth-v2` with `EXPORTER-saturn-auth-v1`, deterministic server cert pinning.
-- **M2 — Authenticated Datagram Echo (Done):** QUIC datagrams gated strictly behind `AuthOk`, error code `0x1001` on rejection.
-- **M3 — SOCKS5-over-QUIC TCP Proxy (Done):** IPv4/IPv6/domain RFC 1928 proxy, half-close propagation, SSRF egress ACL, keepalive & auto-reconnect pool, cross-platform `v0.3.0` binaries.
-- **M4 — Full TUN, UDP Relay & Fallback (Planned):** Cross-platform TUN packet forwarding, UDP relay, DNS-over-stream, optional TCP/TLS 1.3 fallback listener.
-- **M5 — Ecosystem Integration & Hardening (Planned):** `saturn://` native enrollment API inside `saturn-panel`, decoy HTTP/3 responder, `cargo-fuzz` targets, and external security audit.
+| Protocol | Strong side | What SATURN adopts |
+| --- | --- | --- |
+| WireGuard | Compact handshake identity, roaming, small state | Per-device identity, compact session state |
+| QUIC / HTTP3 | TLS 1.3, multiplexed streams, connection migration | QUIC v1 transport and stream multiplexing; H3 browser-like ALPN |
+| Shadowsocks / VMess | Flexible framing, practical censorship circumvention | Low-overhead datagram framing, stealth options |
+| VLESS / Trojan / Xray | TLS camouflage, routing/fallback | TLS 1.3 camouflage and decoy fallback behavior |
+| Hysteria / TUIC | UDP/QUIC transport with congestion control | QUIC datagram transport with BBR |
+| Tailscale / Nebula | Easy device auth, identity-based networking | Per-device keys and simple share-link onboarding |
+
+SATURN deliberately does not invent the cryptographic handshake, AEAD, key exchange, or TLS layer; it reuses standardized primitives so the review surface stays small.
+
+## Roadmap status
+
+All milestones through **v1.0.0** are complete. There are no committed future versions; follow the [issue tracker](https://github.com/sartun-vpn/saturn/issues) for new work.
+
+| Milestone | Deliverable | Status |
+| --- | --- | --- |
+| M0 | Protocol specification, architecture & comparison | Done |
+| M1 | `saturn-core`: framing, control messages, Ed25519 auth, replay and grant protection | Done |
+| M2 | QUIC/TLS 1.3 transport, channel-bound auth, pinned certificate, keepalive | Done |
+| M3 | Authenticated SOCKS5 and HTTP CONNECT (TCP + UDP ASSOCIATE), SSRF ACL, upstream SOCKS5 | Done |
+| M4 | `saturn-server` and `saturn-client` v1.0 CLIs with TOML/JSON config, JSON events, supervised shutdown | Done |
+| M5 | `smoltcp` TUN stack (Wintun and `tun_fd`), DNS handling, `saturn-ffi` C-ABI and JNI | Done |
+| M6 | Loopback admin API (`/health`, `/stats`, `/clients`, `/reload`) and `saturn://v1` links | Done |
+| M7 | Stealth H3/H2 ALPN, TCP/TLS H2 fallback, active-probe decoy responder, handshake padding | Done |

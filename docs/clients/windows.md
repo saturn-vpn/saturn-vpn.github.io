@@ -1,36 +1,50 @@
-# Windows Client (`saturn-client-windows` `v2.0.0`)
+# Windows Client (`saturn-client-windows`)
 
-A modern, minimal VPN client for Windows 10/11 (x64) built with **WPF** and **.NET 10**.
+A modern, minimal Saturn VPN client for Windows 10/11 (x64) built with **WPF** and **.NET 10**. Current source version: **2.0.0**.
 
 <div class="screenshot-grid">
-  <img src="/images/screenshot-dark.png" alt="Saturn Windows Dark Theme" />
-  <img src="/images/screenshot-light.png" alt="Saturn Windows Light Theme" />
-  <img src="/images/screenshot-servers.png" alt="Saturn Windows Servers" />
-  <img src="/images/screenshot-routing.png" alt="Saturn Windows Routing" />
+  <img src="/images/screenshot-dark.png" alt="Saturn Windows dark theme" />
+  <img src="/images/screenshot-light.png" alt="Saturn Windows light theme" />
+  <img src="/images/screenshot-servers.png" alt="Saturn Windows servers" />
+  <img src="/images/screenshot-routing.png" alt="Saturn Windows routing" />
 </div>
 
-## Installation
+## Install
 
-1. Download `saturn-client-windows-win-x64.zip` from [GitHub Releases](https://github.com/saturn-vpn/saturn-client-windows/releases/latest) and verify its SHA-256 against `SHA256SUMS.txt`.
-2. Extract the **entire archive** to a writable folder (do not run from inside the zip).
-3. Launch `Saturn.exe`. Because current builds are unsigned, SmartScreen may warn on first run — choose **More info → Run anyway**.
+1. Open the [Windows Client Releases page](https://github.com/sartun-vpn/saturn-client-windows/releases/latest).
+2. Download the archive listed for Windows x64 and verify its SHA-256 against the `SHA256SUMS.txt` published with that release.
+3. Extract the entire archive to a writable folder and run the Saturn executable from there.
+
+Builds may be unsigned; if Windows SmartScreen warns on first launch, choose **More info → Run anyway** only after verifying the checksum and release source.
+
+## Connect with a share link
+
+1. Open the link from your server owner (`https://<host>/s/<token>`), or copy it.
+2. In Saturn, add a server by pasting the link. The app also accepts `saturn://v1?sub=...` and direct `saturn://v1?...` links, TOML configs, subscription JSON, files, and clipboard content.
+3. Tap the central orb to **Connect**. TUN mode requests UAC elevation once.
+
+Opening the same share link again updates the existing profile rather than adding a duplicate. Subscription refresh applies new server addresses, passwords, or certificates automatically. If the owner disabled or revoked the link (`401`/`403`/`404`/`410`), the app marks the subscription revoked and blocks connection.
 
 ## Modes
 
-- **Apps & Web (Proxy, default):** Runs Saturn Client on a local SOCKS5 listener behind the built-in mixed HTTP/HTTPS + SOCKS5 router (`Saturn.Routing`) and configures WinINet system proxy. No administrator rights required; hot-reloads routing rules instantly.
-- **Whole Device (TUN):** Uses the bundled **Wintun** virtual adapter for TCP, UDP, and ICMP system-wide tunneling with split-tunneling exclusions. Prompts for UAC elevation.
+- **Apps & Web (Proxy, default):** runs Saturn on a local SOCKS5 listener behind the built-in mixed HTTP/HTTPS + SOCKS5 router and configures the WinINet system proxy. No administrator rights are required, and routing-rule changes reload without reconnecting.
+- **Whole Device (TUN):** uses the bundled **Wintun** adapter for TCP, UDP, and ICMP system-wide tunneling with split-tunneling exclusions. Prompts for UAC elevation.
 
-## Key Features
+## Features
 
-- **Deep links & import:** `saturn://`, `saturn://`, and `saturn://` (v1 & v2), TOML configs, subscription JSON/URL, file, clipboard.
-- **Routing:** ordered rules by domain/subdomain, keyword, regex, IP/CIDR (`geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name (IPv4 & IPv6 owner lookup), and TCP/UDP protocol.
-- **Security:** Windows DPAPI (`CRYPTPROTECT_UI_FORBIDDEN`), SID-restricted single-instance named pipe (`PipeSecurity`), and PIN-free `SHA-256` verified engine fetcher (`scripts/fetch-engine.ps1`).
-- **UX:** Auto-connect server selector, live speed sparkline, ping indicator, system tray with Connect/Cancel/Disconnect, rotating logs, and dark/light/system themes.
+- **Share links and import:** HTTPS share links with automatic subscription refresh, `saturn://v1` deep links with subscription-only and direct forms, TOML files, clipboard, and file import.
+- **Routing:** ordered rules by domain/subdomain, keyword, regex, IP/CIDR (`geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name, and TCP/UDP protocol.
+- **Security:** Windows DPAPI (`CRYPTPROTECT_UI_FORBIDDEN`) secret storage, SID-restricted single-instance pipe, and SHA-256-verified engine downloads.
+- **UX:** auto-connect server selector, live speed sparkline, ping indicator, system tray with Connect/Cancel/Disconnect, rotating logs, and dark/light/system themes.
 
-## Data Storage & CLI Flags
+## Data storage and CLI flags
 
-Data lives under `%LocalAppData%\Saturn` (override with `STUI_HOME`; isolate single-instance mutex/pipe with `STUI_INSTANCE`):
+Data lives under `%LocalAppData%\Saturn`:
 
-- `settings.json`, `profiles.json` (DPAPI encrypted), `routing.json`, `runtime\`, `logs\`, `engine\`.
+- `settings.json`, `profiles.json` (secrets encrypted with DPAPI), `routing.json`, `runtime\`, `logs\`, `engine\`.
+
+For portable or automated runs, override the data root with `SATURN_HOME` and isolate the single-instance mutex/pipe with `SATURN_INSTANCE`.
 
 Supported CLI flags: `--page <dashboard|servers|routing|logs|settings>`, `--import <path|uri>`, `--mode <proxy|tun>`, `--connect-profile <guid>`, `--minimized`, `--autostart`, `--elevated`, `--screenshot <path>`.
+
+See [Shared Core](/clients/shared-core) for subscription and deep-link behavior shared with the other clients.

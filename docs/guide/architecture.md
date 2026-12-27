@@ -1,50 +1,75 @@
 # Architecture
 
-The **Saturn** ecosystem separates control plane administration, transport engines, portable client logic, and native OS integration into clean, independently releasable repositories.
+The **Saturn** ecosystem separates control plane administration, transport engines, portable client logic, and native OS integration into independently releasable repositories. For the onboarding rationale and current gaps, see [Design References](/guide/design-references).
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         Server Control Plane                         │
-│  saturn-panel (Python/Flask + Caddy/ACME + Xray)   │   saturn-server-panel   │
-│  Single-endpoint rich routing & backups        │   Go zero-dep panel │
+│  saturn-panel (Python)                 saturn-server-panel (Go)      │
+│  one-command install, Caddy HTTPS,     independent compact panel,    │
+│  first node + owner client, routing    multi-inbound, Public HTTPS URL│
+│  Xray, backups, guarded updates        loopback admin, API tokens    │
 └───────────────────────────────┬──────────────────────────────────────┘
-                                │ generates saturn://, saturn://, saturn://, TOML, subs
+                                │ server.toml + devices.toml, /clients, /s/<token>
                                 ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         Transport Layer                              │
-│  Saturn v1.3.1 / Client v1.3.0 (Apache-2.0, HTTP/2 & HTTP/3)    │
-│  SATURN v0.3.0 (Rust QUIC v1 + TLS 1.3 + Ed25519 + SOCKS5/IPv6)    │
+│  SATURN v1.0.0 (Rust: saturn-core + saturn-node)                     │
+│  QUIC/HTTP3 + TCP/TLS H2 fallback · TLS 1.3 channel-bound Ed25519    │
+│  decoy responders · SOCKS5/HTTP CONNECT · TUN · loopback admin API   │
 └───────────────────────────────┬──────────────────────────────────────┘
-                                │
+                                │ engine process, C-ABI, or JNI (saturn-ffi)
                                 ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│                Shared Portable Client Core (.NET 10)                 │
-│  saturn-client-shared: Saturn.Core · Saturn.Engine · Saturn.Routing · Saturn.Desktop     │
-│                    Saturn.AppLogic · Saturn.Presentation (UiContract)        │
+│                Shared Portable Client Core (.NET 10, v2.0.0)         │
+│  Saturn.Core · Saturn.Engine · Saturn.Routing · Saturn.Desktop       │
+│  Saturn.AppLogic · Saturn.Presentation (UiContract)                  │
 └──────┬─────────────────┬──────────────────┬─────────────────┬────────┘
        ▼                 ▼                  ▼                 ▼
    Windows WPF     macOS Avalonia    Android VpnService   iOS NEPacket
     (Wintun)       (Keychain/TUN)    (JNI + Keystore)    TunnelProvider
 ```
 
-## Key Architectural Boundaries
+## Key architectural boundaries
 
-### 1. Control Plane (`saturn-panel`)
+### 1. Control plane (`saturn-panel`)
 
-`saturn-panel` ships two deployment models in one repository:
+The `saturn-panel` repository ships two deployment models:
 
-- **Primary Python panel** (`app.py`, Waitress, systemd) — manages one Saturn endpoint, Xray-core routing/cascades, geodata files, Let's Encrypt ACME renewal (`saturn-acme.timer`), backups, and updates with rollback.
-- **Standalone Go server panel** (`saturn-server-panel/`) — zero external Go dependencies (stdlib only), managing multiple isolated Inbounds (each with its own certificate bundle and port), TOTP 2FA, client self-service portal (`/client`), quotas, and scheduled backups.
+- **Primary Python panel** — installs with one command, runs as `saturn.service` with an endpoint as `saturn-endpoint.service`, manages Caddy/ACME, Xray routing and cascades, geodata, backups, and guarded updates with rollback. With `--domain` it creates the first Saturn node, the first `owner` client, and its stable share link.
+- **Independent Go panel** (`saturn-server-panel/`) — Go standard library only, one binary, loopback-only admin UI, multiple isolated Inbounds, API tokens, **Settings → Share links → Public HTTPS URL**, client portal, quotas, scheduled backups.
 
-### 2. Transport Engines
+Both panels generate `server.toml` / `devices.toml` for the Saturn endpoint and expose a public share route `/s/<token>` when an HTTPS origin is configured. The Python panel derives that origin from the HTTPS request (behind Caddy); the Go panel uses the configured Public HTTPS URL. The Python panel is the primary one-command path; the Go panel is the compact multi-inbound alternative.
 
-- **Production transport today:** upstream **Saturn** (`v1.3.1` endpoint, `v1.3.0` client libraries for desktop, Android `.so`, and iOS `.xcframework`, Apache-2.0), supporting HTTP/1.1, HTTP/2, HTTP/3 (QUIC), TLS fingerprinting, anti-DPI, and split tunneling.
-- **Next-generation protocol:** **`saturn` (`v0.3.0`)** in Rust (`crates/saturn-core` + `crates/saturn-node`), built directly on `quinn` + `rustls` (`ring`) with TLS 1.3 channel-bound Ed25519 identity and RFC 1928 SOCKS5-over-QUIC proxying.
+### 2. Transport engine (`saturn` v1.0.0)
 
-### 3. Hexagonal Client Architecture (`saturn-client-shared`)
+- **Rust workspace:** `saturn-core` (wire codecs, Ed25519 TLS 1.3 channel binding, grants, policy/accounting, URI codec, CIDR math), `saturn-node` (QUIC/H3 + TCP/TLS H2 fallback, decoys, padding, SOCKS5/HTTP CONNECT, TUN, admin API, CLI binaries), and `saturn-ffi` (C-ABI and Android JNI).
+- **Dual transport:** QUIC v1 over UDP is primary; TCP/TLS 1.3 with HTTP/2 framing serves as fallback when UDP is blocked. Both share the same endpoint and authentication.
+- **Server identity:** pinned TLS certificate (self-signed deterministic cert from the server key, uploaded PEM, or ACME certificate managed by the panel). Device identity is a separate Ed25519 key pair registered in `devices.toml`.
 
-All four clients share plain `net10.0` libraries via the `shared/` git submodule. Architecture unit tests enforce that zero WPF, WinForms, Avalonia, UIKit, or Android references leak into portable assemblies.
+### 3. Share-link and subscription layer
 
-- **`IVpnBackend` / `IVpnSession`** — `DesktopVpnBackend` runs the engine process + local mixed HTTP/SOCKS5 router (`Saturn.Routing`); mobile backends (`AndroidVpnBackend`, `iOSVpnBackend`) override `SupportsProxyMode => false` and hand TOML configs to `VpnService` / `NEPacketTunnelProvider`.
-- **`ISecretProtector`** — platform-specific AES-256-GCM/OS vault adapters (`DpapiSecretProtector`, `MacSecretProtector`, `AndroidSecretProtector`, `iOSSecretProtector`).
-- **`UiContract`** — single source of truth for navigation tabs, user-facing labels, and dark/light palettes; verified in CI by `shared/scripts/check-ui-contract.py`.
+```text
+Owner                    Browser                    Saturn client
+  │  copies /s/<token>      │                            │
+  ├────────────────────────>│  Accept: text/html         │
+  │                         │<───────────────────────────┤
+  │                         │  invite page + Open in Saturn
+  │                         │                            │
+  │                         └── saturn://v1?sub=<share URL>#name ──> app
+  │                                                      │  Accept: application/json
+  │                                                      ├── GET /s/<token> ──> JSON v1
+  │                                                      │  update profile in place
+  │                                                      │  one Connect button
+```
+
+The same HTTPS URL is stable across endpoint address, key, and certificate changes. Rotating the password changes only the credentials returned by the subscription; revoking the link changes the token and invalidates the old URL.
+
+### 4. Client architecture (`saturn-client-shared` v2.0.0)
+
+All four clients share plain `net10.0` libraries through the `shared/` git submodule. Architecture unit tests enforce that no WPF, WinForms, Avalonia, UIKit, or Android references leak into portable assemblies.
+
+- **`IVpnBackend` / `IVpnSession`** — `DesktopVpnBackend` runs the engine process plus a local mixed HTTP/SOCKS5 router; mobile backends (`AndroidVpnBackend`, `iOSVpnBackend`) disable proxy mode and hand configuration to `VpnService` or `NEPacketTunnelProvider`.
+- **`ISecretProtector`** — platform secret vaults: DPAPI, macOS Keychain, Android Keystore (wrapping a master key), and iOS Keychain Sharing.
+- **`SubscriptionClient` and `DeepLinkCodec`** — parse share links and `saturn://v1`, fetch JSON subscriptions, mark revoked links (`401`/`403`/`404`/`410`), and retain the cached profile during temporary failures.
+- **`UiContract`** — single source of truth for navigation tabs, user-facing labels, and dark/light palettes; checked in CI by `shared/scripts/check-ui-contract.py`.
