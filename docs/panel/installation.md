@@ -15,7 +15,7 @@
 Open DNS for `panel.example.com`, allow inbound TCP 80/443 and TCP+UDP 8443, then run:
 
 ```bash
-curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/sartun-vpn/saturn-panel/releases/latest/download/bootstrap.sh
+curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/saturn-vpn/saturn-panel/releases/latest/download/bootstrap.sh
 sudo bash /tmp/saturn-bootstrap.sh --domain panel.example.com
 ```
 
@@ -71,7 +71,7 @@ Open the panel URL and sign in. The dashboard shows the panel, Caddy, and Saturn
 ## IP-only / HTTP mode (no domain)
 
 ```bash
-curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/sartun-vpn/saturn-panel/releases/latest/download/bootstrap.sh
+curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/saturn-vpn/saturn-panel/releases/latest/download/bootstrap.sh
 sudo bash /tmp/saturn-bootstrap.sh
 ```
 
@@ -138,7 +138,7 @@ sudo saturn update
 sudo saturn update --version <YY.MM.DD>
 ```
 
-The release workflow publishes date-tagged versions (`YY.MM.DD`). Use the tag shown on the [saturn-panel Releases page](https://github.com/sartun-vpn/saturn-panel/releases) for `--version`.
+The release workflow publishes date-tagged versions (`YY.MM.DD`). Use the tag shown on the [saturn-panel Releases page](https://github.com/saturn-vpn/saturn-panel/releases) for `--version`.
 
 If an update fails to start `saturn.service` or `saturn-endpoint.service`, the updater restores the previous application files and restarts the services. Manual recovery:
 

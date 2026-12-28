@@ -1,6 +1,6 @@
 # Wire Specification (v1.0.0)
 
-This page summarizes the **SATURN v1.0.0** wire protocol. The full repository specification is [`saturn/docs/SPEC.md`](https://github.com/sartun-vpn/saturn/blob/main/docs/SPEC.md).
+This page summarizes the **SATURN v1.0.0** wire protocol. The full repository specification is [`saturn/docs/SPEC.md`](https://github.com/saturn-vpn/saturn/blob/main/docs/SPEC.md).
 
 SATURN carries control messages, proxied flows, and framed datagrams over **QUIC v1** (RFC 9000) with **TLS 1.3** (RFC 8446), with a **TCP/TLS 1.3 HTTP/2** fallback on the same endpoint.
 

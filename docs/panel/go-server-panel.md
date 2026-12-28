@@ -1,6 +1,6 @@
 # Go Server Panel (`saturn-server-panel`)
 
-`saturn-server-panel` is an independent, zero-dependency Go control panel in [`sartun-vpn/saturn-panel`](https://github.com/sartun-vpn/saturn-panel) under `saturn-server-panel/`. It uses only the Go standard library, embeds its web UI into one static binary, and isolates each **Inbound** as its own Saturn endpoint process and certificate bundle.
+`saturn-server-panel` is an independent, zero-dependency Go control panel in [`saturn-vpn/saturn-panel`](https://github.com/saturn-vpn/saturn-panel) under `saturn-server-panel/`. It uses only the Go standard library, embeds its web UI into one static binary, and isolates each **Inbound** as its own Saturn endpoint process and certificate bundle.
 
 The Python panel is the primary "one command, first node and owner client" installer. The Go panel is the compact alternative when you need multiple isolated inbounds or a minimal footprint.
 
@@ -17,14 +17,14 @@ Requirements:
 
 ```bash
 curl -fsSL -o /tmp/saturn-server-panel-install.sh \
-  https://github.com/sartun-vpn/saturn-panel/releases/latest/download/saturn-server-panel-install.sh
+  https://github.com/saturn-vpn/saturn-panel/releases/latest/download/saturn-server-panel-install.sh
 sudo bash /tmp/saturn-server-panel-install.sh
 ```
 
 What the installer does:
 
 1. Downloads `saturn-linux-<arch>.tar.xz` and its adjacent `.sha256` file from the latest `saturn-panel` release, verifies the panel archive checksum, extracts the `saturn` binary, and checks that it runs.
-2. Downloads `SHA256SUMS.txt` and `saturn-linux-<arch>-v1.0.0.tar.gz` from the [`sartun-vpn/saturn` `v1.0.0` release](https://github.com/sartun-vpn/saturn/releases/tag/v1.0.0) (`x86_64` or `aarch64`), verifies the checksum from `SHA256SUMS.txt`, extracts `saturn-server`, and checks that it runs. The SATURN Endpoint archive must be published in that `v1.0.0` release with a matching entry in `SHA256SUMS.txt`; if the entry for the current architecture is missing, the installer stops and lists the available assets.
+2. Downloads `SHA256SUMS.txt` and `saturn-linux-<arch>-v1.0.0.tar.gz` from the [`saturn-vpn/saturn` `v1.0.0` release](https://github.com/saturn-vpn/saturn/releases/tag/v1.0.0) (`x86_64` or `aarch64`), verifies the checksum from `SHA256SUMS.txt`, extracts `saturn-server`, and checks that it runs. The SATURN Endpoint archive must be published in that `v1.0.0` release with a matching entry in `SHA256SUMS.txt`; if the entry for the current architecture is missing, the installer stops and lists the available assets.
 3. Creates the unprivileged `saturn-server-panel` system user, installs `/opt/saturn-server-panel/{saturn,saturn-server}`, the `saturn-server-panel.service` systemd unit, and the `/usr/local/bin/saturn` CLI symlink; picks a free loopback port in `8080–8180`; initializes `/var/lib/saturn-server-panel`.
 4. Starts the service and waits until `http://127.0.0.1:<port>/login` responds and the service is active. If a fresh install fails, it removes the unit, symlink, files, state, and system user/group it created.
 
@@ -121,7 +121,7 @@ Requirements and behavior:
 
 Create named, revocable bearer tokens under **Settings → API tokens**. Tokens are read-only by default; grant client-management permission explicitly to create/edit clients or export links. Send the token in `Authorization: Bearer <token>` over HTTPS or through an SSH tunnel to the loopback listener.
 
-The API covers inbounds, clients, connection-link export, share-link issue/revocation, usage totals, and host metrics. Issuing a share link requires **Settings → Share links → Public HTTPS URL** to be configured; otherwise that API call returns `409`. The exact routes, permissions, and JSON schemas live in [`saturn-server-panel/API.md`](https://github.com/sartun-vpn/saturn-panel/blob/main/saturn-server-panel/API.md); that file is the source of truth for API clients. Public share routes (`/s/<token>`) do not require an API token.
+The API covers inbounds, clients, connection-link export, share-link issue/revocation, usage totals, and host metrics. Issuing a share link requires **Settings → Share links → Public HTTPS URL** to be configured; otherwise that API call returns `409`. The exact routes, permissions, and JSON schemas live in [`saturn-server-panel/API.md`](https://github.com/saturn-vpn/saturn-panel/blob/main/saturn-server-panel/API.md); that file is the source of truth for API clients. Public share routes (`/s/<token>`) do not require an API token.
 
 Invalid or revoked API tokens return `401`; missing permissions return `403`; missing resources return `404`. Error bodies use `{"error":"..."}`. Treat exported connection links and API tokens as credentials.
 

@@ -11,7 +11,7 @@ A modern, minimal Saturn VPN client for Windows 10/11 (x64) built with **WPF** a
 
 ## Install
 
-1. Open the [Windows Client Releases page](https://github.com/sartun-vpn/saturn-client-windows/releases/latest).
+1. Open the [Windows Client Releases page](https://github.com/saturn-vpn/saturn-client-windows/releases/latest).
 2. Download `saturn-client-windows-win-x64-setup.exe` and verify its SHA-256 against the `SHA256SUMS.txt` published with that release.
 3. Run the installer. It installs Saturn per-user (no administrator rights required), creates Start Menu and optional Desktop shortcuts, registers the `saturn://` link handler, and adds an uninstaller in **Settings → Apps**. A portable `saturn-client-windows-win-x64.zip` archive is also published — extract it to a writable folder and run `Saturn.exe`.
 

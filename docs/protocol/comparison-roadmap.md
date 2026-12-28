@@ -27,7 +27,7 @@ SATURN deliberately does not invent the cryptographic handshake, AEAD, key excha
 
 ## Roadmap status
 
-All milestones through **v1.0.0** are complete. There are no committed future versions; follow the [issue tracker](https://github.com/sartun-vpn/saturn/issues) for new work.
+All milestones through **v1.0.0** are complete. There are no committed future versions; follow the [issue tracker](https://github.com/saturn-vpn/saturn/issues) for new work.
 
 | Milestone | Deliverable | Status |
 | --- | --- | --- |

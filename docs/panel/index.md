@@ -50,4 +50,4 @@ https://<host>/s/<token>
 - [Operations & Routing](/panel/operations) — client and link lifecycle, TLS, Xray routing, backups.
 - [Go Server Panel](/panel/go-server-panel) — **Settings → Share links → Public HTTPS URL**, `/s/<token>` links, API tokens.
 - [API & Security Reference](/panel/api-reference) — share endpoint contract, subscription JSON, auth and headers.
-- [sartun-vpn/saturn-panel releases](https://github.com/sartun-vpn/saturn-panel/releases) — published installers and release notes.
+- [saturn-vpn/saturn-panel releases](https://github.com/saturn-vpn/saturn-panel/releases) — published installers and release notes.

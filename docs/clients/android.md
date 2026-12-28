@@ -4,7 +4,7 @@ An open-source native Android VPN client built with **.NET 10 for Android** and 
 
 ## Install
 
-1. Open the [Android Client Releases page](https://github.com/sartun-vpn/saturn-client-android/releases/latest).
+1. Open the [Android Client Releases page](https://github.com/saturn-vpn/saturn-client-android/releases/latest).
 2. Download the asset matching your device (ARM64 phones/tablets or x86_64 emulators) and verify its SHA-256 against the release's `SHA256SUMS.txt`.
 3. If Google Play is unavailable in your region, install the signed APK from the release and allow installation from that source when Android asks.
 
@@ -36,7 +36,7 @@ Prerequisites: a `saturn` checkout next to this repository (`../saturn`) or `SAT
 
 ```bash
 # sibling saturn checkout next to this repo, or set SATURN_SRC=/path/to/saturn
-git clone https://github.com/sartun-vpn/saturn.git ../saturn
+git clone https://github.com/saturn-vpn/saturn.git ../saturn
 
 rustup target add aarch64-linux-android x86_64-linux-android
 cargo install cargo-ndk --locked
@@ -54,4 +54,4 @@ CI checks out `saturn` at `v1.0.0`, runs `scripts/build-native.sh`, and verifies
 
 ## CI and emulator E2E
 
-GitHub Actions builds the native engine, tests the portable layer, compiles and signs release APKs/AABs, and runs an emulator end-to-end workflow that routes HTTP traffic through `tun0` to a live Saturn endpoint. [Releases](https://github.com/sartun-vpn/saturn-client-android/releases)
+GitHub Actions builds the native engine, tests the portable layer, compiles and signs release APKs/AABs, and runs an emulator end-to-end workflow that routes HTTP traffic through `tun0` to a live Saturn endpoint. [Releases](https://github.com/saturn-vpn/saturn-client-android/releases)

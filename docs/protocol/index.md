@@ -1,6 +1,6 @@
 # SATURN Protocol Overview
 
-**SATURN** (`v1.0.0`, [`sartun-vpn/saturn`](https://github.com/sartun-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3 HTTP/2 fallback**, **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
+**SATURN** (`v1.0.0`, [`saturn-vpn/saturn`](https://github.com/saturn-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3 HTTP/2 fallback**, **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
 
 ## Design goals
 
@@ -30,4 +30,4 @@
 - Loopback admin API: `/health`, `/stats`, `/clients`, `/reload`; `SIGHUP` device reload on Unix
 - `saturn://v1` URI codec and the stable HTTPS share-link flow (`/s/<token>`) used by the panels and clients
 
-Read the [Wire Specification](/protocol/specification) for message and frame details, or follow the [CLI & Deployment Guide](/protocol/cli-guide) to run a node. The full repository specification is in [`docs/SPEC.md`](https://github.com/sartun-vpn/saturn/blob/main/docs/SPEC.md).
+Read the [Wire Specification](/protocol/specification) for message and frame details, or follow the [CLI & Deployment Guide](/protocol/cli-guide) to run a node. The full repository specification is in [`docs/SPEC.md`](https://github.com/saturn-vpn/saturn/blob/main/docs/SPEC.md).

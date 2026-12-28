@@ -38,4 +38,4 @@ dotnet build Saturn.Shared.slnx -c Release
 dotnet test Saturn.Shared.slnx -c Release
 ```
 
-Unit tests cover the deep-link codec, subscription parsing and revocation handling, routing, and architecture boundaries (no UI or OS framework references in plain `net10.0` assemblies). Release tags publish versioned packages and `SHA256SUMS.txt` on the [Releases page](https://github.com/sartun-vpn/saturn-client-shared/releases).
+Unit tests cover the deep-link codec, subscription parsing and revocation handling, routing, and architecture boundaries (no UI or OS framework references in plain `net10.0` assemblies). Release tags publish versioned packages and `SHA256SUMS.txt` on the [Releases page](https://github.com/saturn-vpn/saturn-client-shared/releases).

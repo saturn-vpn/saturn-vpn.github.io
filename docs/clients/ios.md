@@ -4,7 +4,7 @@ An open-source native iOS VPN client built with **.NET 10 for iOS (UIKit)** and 
 
 ## Install
 
-1. Open the [iOS Client Releases page](https://github.com/sartun-vpn/saturn-client-ios/releases/latest).
+1. Open the [iOS Client Releases page](https://github.com/saturn-vpn/saturn-client-ios/releases/latest).
 2. Read the release notes for available artifacts: simulator builds, unsigned IPA archives, checksums, and any signed distribution channel.
 3. Physical iPhones and iPads cannot install an unsigned IPA. If the release provides only an unsigned IPA, re-sign both the host app and the tunnel extension with your Apple Developer certificate and provisioning profiles granting **App Group**, **Keychain Sharing**, and **Network Extension (`packet-tunnel-provider`)** capabilities.
 
@@ -32,7 +32,7 @@ Requirements: macOS with Xcode (`xcodebuild`, `xcrun`, `lipo`), Rust, a `saturn`
 
 ```bash
 # sibling saturn checkout next to this repo, or set SATURN_SRC=/path/to/saturn
-git clone https://github.com/sartun-vpn/saturn.git ../saturn
+git clone https://github.com/saturn-vpn/saturn.git ../saturn
 
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 bash scripts/build-ffi.sh
@@ -50,4 +50,4 @@ CI checks out `saturn` at `v1.0.0`, installs the Rust iOS targets, and runs `scr
 
 Requires macOS, Xcode, `xcodegen` (`brew install xcodegen`), and the .NET 10 iOS workload (`dotnet workload install ios`), with `SaturnCore.xcframework` built as above. `scripts/build-extension.sh` compiles the tunnel extension, synchronizes bundle versions from the app, and embeds the frameworks into the app bundle.
 
-See the [Releases page](https://github.com/sartun-vpn/saturn-client-ios/releases) for current build artifacts and [Shared Core](/clients/shared-core) for subscription behavior.
+See the [Releases page](https://github.com/saturn-vpn/saturn-client-ios/releases) for current build artifacts and [Shared Core](/clients/shared-core) for subscription behavior.

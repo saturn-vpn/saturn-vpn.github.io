@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
-const siteUrl = 'https://sartun-vpn.github.io'
-const orgUrl = 'https://github.com/sartun-vpn'
+const siteUrl = 'https://saturn-vpn.github.io'
+const orgUrl = 'https://github.com/saturn-vpn'
 
 export default defineConfig({
   title: 'Saturn',
@@ -118,7 +118,7 @@ export default defineConfig({
       { icon: 'github', link: orgUrl },
     ],
     editLink: {
-      pattern: `${orgUrl}/sartun-vpn.github.io/edit/main/docs/:path`,
+      pattern: `${orgUrl}/saturn-vpn.github.io/edit/main/docs/:path`,
       text: 'Edit this page on GitHub',
     },
     footer: {

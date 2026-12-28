@@ -46,8 +46,8 @@ A share link `https://<host>/s/<token>` is a bearer credential:
 - SATURN release archives are built by CI per tag as `saturn-<slug>-<tag>.tar.gz` with a `SHA256SUMS.txt`; clients verify pinned SHA-256 digests before running or extracting downloaded engines.
 - Android release builds are signed from repository secrets and verified with `apksigner verify` before upload.
 - Release workflows use least-privilege permissions (`contents: read` for build/test jobs; `contents: write` only in isolated release jobs).
-- Documentation and installer commands target the `sartun-vpn` organization; verify the host in every download URL.
+- Documentation and installer commands target the `saturn-vpn` organization; verify the host in every download URL.
 
 ## Reporting vulnerabilities
 
-Please **do not** disclose security vulnerabilities in public issues. Follow the private disclosure instructions in [SECURITY.md](https://github.com/sartun-vpn/.github/blob/main/SECURITY.md). Include the affected component and version, reproduction steps, and impact; redact real share links, keys, and tokens.
+Please **do not** disclose security vulnerabilities in public issues. Follow the private disclosure instructions in [SECURITY.md](https://github.com/saturn-vpn/.github/blob/main/SECURITY.md). Include the affected component and version, reproduction steps, and impact; redact real share links, keys, and tokens.

@@ -46,10 +46,10 @@ Versions below are the source versions in each repository's `main` branch. Insta
 
 Use the Releases pages rather than direct asset links; each release lists its files, checksums, and signing status.
 
-- [Windows Client releases](https://github.com/sartun-vpn/saturn-client-windows/releases)
-- [macOS Client releases](https://github.com/sartun-vpn/saturn-client-macos/releases)
-- [Android Client releases](https://github.com/sartun-vpn/saturn-client-android/releases)
-- [iOS Client releases](https://github.com/sartun-vpn/saturn-client-ios/releases)
-- [Shared Core releases](https://github.com/sartun-vpn/saturn-client-shared/releases)
+- [Windows Client releases](https://github.com/saturn-vpn/saturn-client-windows/releases)
+- [macOS Client releases](https://github.com/saturn-vpn/saturn-client-macos/releases)
+- [Android Client releases](https://github.com/saturn-vpn/saturn-client-android/releases)
+- [iOS Client releases](https://github.com/saturn-vpn/saturn-client-ios/releases)
+- [Shared Core releases](https://github.com/saturn-vpn/saturn-client-shared/releases)
 
 Platform-specific notes: [Windows](/clients/windows) · [macOS](/clients/macos) · [Android](/clients/android) · [iOS](/clients/ios) · [Shared Core](/clients/shared-core).

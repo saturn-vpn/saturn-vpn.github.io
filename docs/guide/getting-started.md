@@ -14,7 +14,7 @@ Three steps: **install the panel as the owner**, **open one share link as a user
 Run on the server over SSH:
 
 ```bash
-curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/sartun-vpn/saturn-panel/releases/latest/download/bootstrap.sh
+curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/saturn-vpn/saturn-panel/releases/latest/download/bootstrap.sh
 sudo bash /tmp/saturn-bootstrap.sh --domain panel.example.com
 ```
 
@@ -55,7 +55,7 @@ In a browser, the panel URL asks you to sign in. The **Clients** page lists `own
 ### Without a domain (HTTP mode)
 
 ```bash
-curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/sartun-vpn/saturn-panel/releases/latest/download/bootstrap.sh
+curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/saturn-vpn/saturn-panel/releases/latest/download/bootstrap.sh
 sudo bash /tmp/saturn-bootstrap.sh
 ```
 
@@ -73,10 +73,10 @@ The panel is served over plain HTTP at `http://SERVER-IP:8080/saturn/`, the firs
 ## Step 2 — User: open the share link and connect
 
 1. Install Saturn on your device from the release page for your platform:
-   - [Windows Client releases](https://github.com/sartun-vpn/saturn-client-windows/releases) · [guide](/clients/windows)
-   - [macOS Client releases](https://github.com/sartun-vpn/saturn-client-macos/releases) · [guide](/clients/macos)
-   - [Android Client releases](https://github.com/sartun-vpn/saturn-client-android/releases) · [guide](/clients/android)
-   - [iOS Client releases](https://github.com/sartun-vpn/saturn-client-ios/releases) · [guide](/clients/ios)
+   - [Windows Client releases](https://github.com/saturn-vpn/saturn-client-windows/releases) · [guide](/clients/windows)
+   - [macOS Client releases](https://github.com/saturn-vpn/saturn-client-macos/releases) · [guide](/clients/macos)
+   - [Android Client releases](https://github.com/saturn-vpn/saturn-client-android/releases) · [guide](/clients/android)
+   - [iOS Client releases](https://github.com/saturn-vpn/saturn-client-ios/releases) · [guide](/clients/ios)
 2. On the same device, open the share link `https://<host>/s/<token>` that the owner sent you.
 3. On the invite page tap **Open in Saturn** (or copy the link and paste it into the app's add-server field).
 4. The app creates the profile, downloads the subscription immediately, and shows **Connect**. Tap it once; approve the system VPN permission if prompted.

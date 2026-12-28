@@ -17,7 +17,7 @@ hero:
       link: /clients/
     - theme: alt
       text: GitHub
-      link: https://github.com/sartun-vpn
+      link: https://github.com/saturn-vpn
 
 features:
   - icon: ⚡
@@ -47,7 +47,7 @@ features:
 Point your domain at the server, open **TCP 80/443** for Caddy and **TCP + UDP 8443** for the VPN endpoint, then run on Debian or Ubuntu. x86-64 is recommended; ARM64 is supported via the `saturn-linux-aarch64-<tag>.tar.gz` archive (release CI builds both `linux-x86_64` and `linux-aarch64`; check older releases for the asset):
 
 ```bash
-curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/sartun-vpn/saturn-panel/releases/latest/download/bootstrap.sh
+curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/saturn-vpn/saturn-panel/releases/latest/download/bootstrap.sh
 sudo bash /tmp/saturn-bootstrap.sh --domain panel.example.com
 ```
 
@@ -102,13 +102,13 @@ Versions below are the source versions in each repository's `main` branch; downl
 
 | Component | Repository | Version | Stack | Docs |
 | --- | --- | --- | --- | --- |
-| **SATURN Protocol** | [sartun-vpn/saturn](https://github.com/sartun-vpn/saturn) | `v1.0.0` | Rust, QUIC/H3 + TCP/TLS H2, Ed25519, TUN | [Protocol →](/protocol/) |
-| **Control Panel** | [sartun-vpn/saturn-panel](https://github.com/sartun-vpn/saturn-panel) | Releases | Python panel + Go `saturn-server-panel` | [Panel →](/panel/) |
-| **Windows Client** | [sartun-vpn/saturn-client-windows](https://github.com/sartun-vpn/saturn-client-windows) | `v2.0.0` | .NET 10, WPF, Wintun, DPAPI | [Windows →](/clients/windows) |
-| **macOS Client** | [sartun-vpn/saturn-client-macos](https://github.com/sartun-vpn/saturn-client-macos) | `v2.0.0` | .NET 10, Avalonia 11, Keychain | [macOS →](/clients/macos) |
-| **Android Client** | [sartun-vpn/saturn-client-android](https://github.com/sartun-vpn/saturn-client-android) | `v2.0.0` | .NET 10 Android, `VpnService`, Keystore | [Android →](/clients/android) |
-| **iOS Client** | [sartun-vpn/saturn-client-ios](https://github.com/sartun-vpn/saturn-client-ios) | `v2.0.0` | .NET 10 iOS, `NEPacketTunnelProvider` | [iOS →](/clients/ios) |
-| **Shared Client Core** | [sartun-vpn/saturn-client-shared](https://github.com/sartun-vpn/saturn-client-shared) | `v2.0.0` | Portable `net10.0` libraries | [Shared Core →](/clients/shared-core) |
+| **SATURN Protocol** | [saturn-vpn/saturn](https://github.com/saturn-vpn/saturn) | `v1.0.0` | Rust, QUIC/H3 + TCP/TLS H2, Ed25519, TUN | [Protocol →](/protocol/) |
+| **Control Panel** | [saturn-vpn/saturn-panel](https://github.com/saturn-vpn/saturn-panel) | Releases | Python panel + Go `saturn-server-panel` | [Panel →](/panel/) |
+| **Windows Client** | [saturn-vpn/saturn-client-windows](https://github.com/saturn-vpn/saturn-client-windows) | `v2.0.0` | .NET 10, WPF, Wintun, DPAPI | [Windows →](/clients/windows) |
+| **macOS Client** | [saturn-vpn/saturn-client-macos](https://github.com/saturn-vpn/saturn-client-macos) | `v2.0.0` | .NET 10, Avalonia 11, Keychain | [macOS →](/clients/macos) |
+| **Android Client** | [saturn-vpn/saturn-client-android](https://github.com/saturn-vpn/saturn-client-android) | `v2.0.0` | .NET 10 Android, `VpnService`, Keystore | [Android →](/clients/android) |
+| **iOS Client** | [saturn-vpn/saturn-client-ios](https://github.com/saturn-vpn/saturn-client-ios) | `v2.0.0` | .NET 10 iOS, `NEPacketTunnelProvider` | [iOS →](/clients/ios) |
+| **Shared Client Core** | [saturn-vpn/saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) | `v2.0.0` | Portable `net10.0` libraries | [Shared Core →](/clients/shared-core) |
 
 ## License
 

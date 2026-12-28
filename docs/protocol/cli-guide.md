@@ -1,6 +1,6 @@
 # CLI & Deployment Guide
 
-`saturn-server` and `saturn-client` are the reference Rust binaries for **SATURN v1.0.0**. Download a release archive from the [saturn Releases page](https://github.com/sartun-vpn/saturn/releases/latest), verify its SHA-256 against the release's `SHA256SUMS.txt`, and extract it. Archives are named `saturn-<slug>-<tag>.tar.gz` (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `macos-universal`).
+`saturn-server` and `saturn-client` are the reference Rust binaries for **SATURN v1.0.0**. Download a release archive from the [saturn Releases page](https://github.com/saturn-vpn/saturn/releases/latest), verify its SHA-256 against the release's `SHA256SUMS.txt`, and extract it. Archives are named `saturn-<slug>-<tag>.tar.gz` (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `macos-universal`).
 
 The examples below run on one host. A device must be listed in `devices.toml` **before** it can connect; `saturn-server export --device <name>` only labels the exported link and does not enroll the device.
 
