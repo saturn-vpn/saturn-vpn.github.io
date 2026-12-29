@@ -15,7 +15,7 @@ The **Saturn** ecosystem separates control plane administration, transport engin
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         Transport Layer                              │
 │  SATURN v1.0.0 (Rust: saturn-core + saturn-node)                     │
-│  QUIC/HTTP3 + TCP/TLS H2 fallback · TLS 1.3 channel-bound Ed25519    │
+│  QUIC/HTTP3 + TCP/TLS 1.3 MuxFrame fallback · TLS 1.3 Ed25519 auth   │
 │  decoy responders · SOCKS5/HTTP CONNECT · TUN · loopback admin API   │
 └───────────────────────────────┬──────────────────────────────────────┘
                                 │ engine process, C-ABI, or JNI (saturn-ffi)
@@ -43,8 +43,8 @@ Both panels generate `server.toml` / `devices.toml` for the Saturn endpoint and 
 
 ### 2. Transport engine (`saturn` v1.0.0)
 
-- **Rust workspace:** `saturn-core` (wire codecs, Ed25519 TLS 1.3 channel binding, grants, policy/accounting, URI codec, CIDR math), `saturn-node` (QUIC/H3 + TCP/TLS H2 fallback, decoys, padding, SOCKS5/HTTP CONNECT, TUN, admin API, CLI binaries), and `saturn-ffi` (C-ABI and Android JNI).
-- **Dual transport:** QUIC v1 over UDP is primary; TCP/TLS 1.3 with HTTP/2 framing serves as fallback when UDP is blocked. Both share the same endpoint and authentication.
+- **Rust workspace:** `saturn-core` (wire codecs, Ed25519 TLS 1.3 channel binding, grants, policy/accounting, URI codec, CIDR math), `saturn-node` (QUIC/H3 + TCP/TLS `MuxFrame` fallback, decoys, padding, SOCKS5/HTTP CONNECT, TUN, admin API, CLI binaries), and `saturn-ffi` (C-ABI and Android JNI).
+- **Dual transport:** QUIC v1 over UDP is primary; TCP/TLS 1.3 (`TCP_AUTH_PREFACE` + binary `MuxFrame` multiplexing with `h2`/`http/1.1` ALPN) serves as fallback when UDP is blocked. Both share the same endpoint and authentication.
 - **Server identity:** pinned TLS certificate (self-signed deterministic cert from the server key, uploaded PEM, or ACME certificate managed by the panel). Device identity is a separate Ed25519 key pair registered in `devices.toml`.
 
 ### 3. Share-link and subscription layer

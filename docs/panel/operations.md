@@ -18,7 +18,7 @@ The link is both a human invitation and a machine subscription endpoint:
 | Browser | HTML invitation page with **Open in Saturn** (`saturn://v1?sub=<encoded share URL>#name`) and a copy button; the Python panel also shows a local QR code (no external QR service) |
 | Saturn client (`Accept: application/json`) | JSON subscription (`version: 1`) with server addresses, SNI, pin/certificate, device key, transport, and DNS hints |
 | Disabled, expired, or over-quota client; disabled Inbound | `403` — clients mark the subscription revoked and block connection |
-| Stopped Endpoint (Go panel) | `409` — temporary error; clients keep the cached profile |
+| Stopped Endpoint or unset/cleared Public HTTPS URL (Go panel) | `409` — temporary error; clients keep the cached profile |
 | Deleted or revoked link | `404`; clients also treat `401` and `410` as revoked |
 
 ### Share links and revocation
@@ -49,14 +49,14 @@ Notes:
 
 ## Endpoint settings
 
-The **Saturn** endpoint page organizes native TOML settings into four validated tabs:
+The **Saturn** endpoint page keeps the four-tab `vpn.toml` layout for backwards compatibility and translates the supported settings into native `saturn-server` v1.0 `server.toml` and `devices.toml` files via `sync_saturn_configs()`:
 
-1. **General** — listen address/port, IPv6 availability, private-network permission, ping and speed-test toggles.
-2. **Protocols** — HTTP/1.1, HTTP/2, HTTP/3 (QUIC), and buffer/window tuning.
-3. **Network** — handshake and connection timeouts, auth failure codes, per-client connection limits, credentials/rules paths, and native outbound (`direct` or `socks5`).
-4. **Services & advanced** — reverse proxy, ICMP forwarding, Prometheus metrics, share-link/subscription settings, and ordered connection filters.
+1. **General** — listen address/port (`listen_udp`/`listen_tcp`) and private-network destination permission (`egress.allow_private`). Legacy fields (`ipv6_available`, `ping_enable`, `speedtest_enable`) are marked legacy and unused by `saturn-server` v1.0.
+2. **Protocols** — protocol toggles (`http1`, `http2`, `quic`) mapped to `alpn_tcp` and `alpn_quic`; detailed per-protocol buffer/window fields are preserved in `vpn.toml` for legacy compatibility only.
+3. **Network** — connection establishment and TCP/UDP idle timeouts (`egress.connect_timeout_ms`, `egress.idle_timeout_secs`), per-client and default HTTP/2 & HTTP/3 connection caps (mapped to `devices[].max_sessions`), credentials file (`devices_file`), and native outbound (`direct` or `socks5.address` → `egress.socks5_upstream`). Legacy fields (`tls_handshake_timeout_secs`, `client_listener_timeout_secs`, auth failure codes, `rules_file` / connection filters) are preserved in `vpn.toml` but not enforced by `saturn-server` v1.0.
+4. **Services & advanced** — reverse-proxy decoy (`decoy` `mode = "proxy"` + `upstream`) and loopback metrics/admin listener (`[metrics] listen`, serving `/health`, `/stats`, and `/clients` without requiring legacy `http1` or `per_client_metrics` flags). Legacy `icmp`, `subscription`, and `rules.toml` connection filter entries are marked unused by `saturn-server` v1.0.
 
-Every change shows a validated **TOML diff preview**, writes a backup before applying atomically, restarts `saturn-endpoint.service` when active, and rolls back automatically if startup fails.
+Every change shows a validated **TOML diff preview**, writes a backup before applying atomically, validates the generated `server.toml` with `saturn-server check-config`, restarts `saturn-endpoint.service` when active, and rolls back automatically if startup fails.
 
 ## TLS and certificates
 

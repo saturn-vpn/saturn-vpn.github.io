@@ -93,7 +93,7 @@ Requirements and behavior:
 - In each Inbound's client row, use **Share link** to display and copy the link and **Revoke share link** to invalidate it. Repeat requests return the same link.
 - Changing the endpoint address, transport password, or certificate does not change the link. Rotating the client password changes `device_key` in the JSON document but keeps the token; clients refresh in place.
 - **Changing Public HTTPS URL** changes the origin for new and re-issued links. The token itself stays the same, and the old host keeps working as long as requests to it reach the panel and the token is not revoked. For a retired or compromised origin, revoke the links.
-- Disabled, expired, or over-quota clients and disabled Inbounds return `403`; a stopped Endpoint returns `409`; unknown, malformed, revoked, or deleted tokens return `404`. Saturn clients treat `401`, `403`, `404`, and `410` as revoked and block connection; `409` is a temporary error, so they keep the cached profile.
+- Disabled, expired, or over-quota clients and disabled Inbounds return `403`; a stopped Endpoint or an unset/cleared Public HTTPS URL returns `409`; unknown, malformed, revoked, or deleted tokens return `404`. Saturn clients treat `401`, `403`, `404`, and `410` as revoked and block connection; `409` is a temporary error, so they keep the cached profile.
 
 ### What you should see
 

@@ -4,7 +4,7 @@
 
 | Property | SATURN (`v1.0.0`) | WireGuard | Shadowsocks / VLESS |
 | --- | --- | --- | --- |
-| Primary transport | QUIC/HTTP3 over UDP + TCP/TLS 1.3 HTTP/2 fallback | Raw UDP (Noise_IK) | TCP/UDP/WS/gRPC/XHTTP |
+| Primary transport | QUIC/HTTP3 over UDP + TCP/TLS 1.3 fallback (`h2`/`http/1.1` ALPN, `MuxFrame`) | Raw UDP (Noise_IK) | TCP/UDP/WS/gRPC/XHTTP |
 | Authentication | TLS 1.3 channel-bound Ed25519 + one-use enrollment grants + device policy | Static Curve25519 keys | PSK / UUID |
 | Replay protection | Bounded nonce cache + clock skew + consumed grant tracking | Anti-replay window | AEAD salt/timestamp |
 | Browser/HTTPS look | Browser-like ALPN (`h3`/`h2`) + active-probe HTTP/1.1/H2/H3 decoy responder | Distinctive UDP header | Configurable TLS/REALITY |

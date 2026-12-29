@@ -1,15 +1,15 @@
 # SATURN Protocol Overview
 
-**SATURN** (`v1.0.0`, [`saturn-vpn/saturn`](https://github.com/saturn-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3 HTTP/2 fallback**, **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
+**SATURN** (`v1.0.0`, [`saturn-vpn/saturn`](https://github.com/saturn-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3** fallback (`h2`/`http/1.1` ALPN, `TCP_AUTH_PREFACE` + binary `MuxFrame`), **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
 
 ## Design goals
 
 - **Standard cryptography only** — `quinn` + `rustls` (`ring`) for QUIC v1/TLS 1.3 and `ed25519-dalek` for device identity; no custom ciphers.
-- **Dual transport** — QUIC/H3 is primary; TCP/TLS H2 carries the same protocol when UDP is blocked, on the same endpoint.
+- **Dual transport** — QUIC/H3 is primary; TCP/TLS 1.3 (`MuxFrame` multiplexing with `h2`/`http/1.1` ALPN) carries the same protocol when UDP is blocked, on the same endpoint.
 - **Zero-trust device identity** — every client connection authenticates with a per-device Ed25519 signature bound to the TLS 1.3 exporter value.
 - **Stealth defaults** — browser-like ALPN (`h3`/`saturn/1`, `h2`/`http/1.1`), active-probe HTTP/1.1/H2/H3 decoy responders, and random handshake padding.
 - **Full tunnel surface** — local SOCKS5 (TCP + UDP ASSOCIATE), HTTP CONNECT, upstream SOCKS5 forwarding, and a `smoltcp` TUN stack for Wintun (Windows) and `tun_fd` (Unix).
-- **Safe defaults** — default-on SSRF egress ACL blocks private, loopback, link-local, CGNAT, ULA, and IPv4-mapped restricted targets unless `--allow-private` is passed.
+- **Safe defaults** — default-on SSRF egress ACL blocks private, loopback, link-local, CGNAT, ULA, `0.0.0.0/8`, and IPv4-mapped restricted targets unless `--allow-private` is passed.
 
 ## Workspace crates
 

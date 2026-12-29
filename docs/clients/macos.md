@@ -24,13 +24,13 @@ Opening the same share link again updates the existing profile without duplicate
 
 ## Features and platform adapters
 
-- **Keychain vault:** AES-256-GCM envelope keys stored in macOS Keychain via `security -i` stdin (secrets are never passed via `-w` argv).
+- **Keychain vault:** AES-256-GCM envelope keys stored in macOS Keychain via `security -i` stdin (secrets are never passed via `-w` argv), fail-closed while preserving user-session Keychain access across elevated TUN relaunch.
 - **System proxy:** captures and restores HTTP, HTTPS, SOCKS, and `proxybypassdomains` across active network services via `networksetup`.
-- **TUN elevation:** POSIX-quoted privilege elevation preserving `SATURN_HOME` so the elevated helper uses the same profile store.
+- **TUN elevation:** POSIX-quoted `osascript` privilege elevation (120 s interactive timeout) preserving `SATURN_HOME`.
 - **Deep links:** handles share links and `saturn://v1` deep links through `CFBundleURLTypes` and application activation, plus CLI arguments.
-- **Networking helpers:** `lsof`-based process owner lookup and `netstat -ibn` traffic counters.
+- **Networking helpers:** `lsof`-based local port → process owner lookup and `netstat -ibn` traffic counters with dynamic `utun*` interface discovery.
 - **Launch at login:** `~/Library/LaunchAgents/org.saturn.ui.plist` (written only when toggled by the user).
-- **UI:** five tabs (Home, Servers, Routing, Logs, Settings), dark/light themes, server deletion, and native dialogs.
+- **UI:** five tabs (Home, Servers, Routing, Logs, Settings), dark/light/system themes, server deletion, and native dialogs.
 
 ## Data storage
 

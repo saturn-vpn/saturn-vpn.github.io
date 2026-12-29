@@ -34,7 +34,7 @@ Opening the same share link again updates the existing profile rather than addin
 
 - **Share links and import:** HTTPS share links with automatic subscription refresh, `saturn://v1` deep links with subscription-only and direct forms, TOML files, clipboard, and file import.
 - **Routing:** ordered rules by domain/subdomain, keyword, regex, IP/CIDR (`geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name, and TCP/UDP protocol.
-- **Security:** Windows DPAPI (`CRYPTPROTECT_UI_FORBIDDEN`) secret storage, SID-restricted single-instance pipe, and SHA-256-verified engine downloads.
+- **Security:** fail-closed Windows DPAPI (`CRYPTPROTECT_UI_FORBIDDEN`) secret storage with buffer zeroing, SID-restricted single-instance pipe acquired before initialization, `SHA256SUMS.txt`-verified engine downloads, and client installers/ZIPs free of server binaries or debug symbols.
 - **UX:** auto-connect server selector, live speed sparkline, ping indicator, system tray with Connect/Cancel/Disconnect, rotating logs, and dark/light/system themes.
 
 ## Data storage and CLI flags
@@ -45,6 +45,6 @@ Data lives under `%LocalAppData%\Saturn`:
 
 For portable or automated runs, override the data root with `SATURN_HOME` and isolate the single-instance mutex/pipe with `SATURN_INSTANCE`.
 
-Supported CLI flags: `--page <dashboard|servers|routing|logs|settings>`, `--import <path|uri>`, `--mode <proxy|tun>`, `--connect-profile <guid>`, `--minimized`, `--autostart`, `--elevated`, `--screenshot <path>`.
+Supported CLI flags: `--page <dashboard|servers|routing|logs|settings>`, `--import <path|uri>`, `--mode tun`, `--connect-profile <guid>`, `--minimized`, `--autostart`, `--elevated`, `--screenshot <path>`, `--screenshot-delay <ms>`, `--auto-exit <ms>`.
 
 See [Shared Core](/clients/shared-core) for subscription and deep-link behavior shared with the other clients.

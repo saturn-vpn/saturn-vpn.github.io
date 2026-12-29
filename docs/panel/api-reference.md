@@ -17,7 +17,7 @@ https://<host>/s/<token>
 | Browser / `Accept: text/html` | `200 text/html` invitation page with **Open in Saturn** and a copy button. The deep link is `saturn://v1?sub=<URL-encoded share URL>#<name>`. |
 | Saturn client / `Accept: application/json` | `200 application/json` subscription document (`version: 1`). |
 | Client disabled, expired, or over quota; Inbound disabled | `403` |
-| Stopped Endpoint (Go panel) | `409` — temporary error; not treated as revoked, clients keep the cached profile |
+| Stopped Endpoint or unset/cleared Public HTTPS URL (Go panel) | `409` — temporary error; not treated as revoked, clients keep the cached profile |
 | Link revoked or client deleted | `404` (clients also treat `401` and `410` as revoked) |
 | Unknown `/s/...` route | `404` with a short error body |
 
@@ -104,7 +104,7 @@ The share-link flow uses a subscription-only deep link: `saturn://v1?sub=<encode
 
 Administrative routes live beneath the configured panel path (default `/saturn/`).
 
-- **Authentication:** session cookie with `HttpOnly`, `SameSite=Lax`, and `Secure` over HTTPS.
+- **Authentication:** session cookie with `HttpOnly`, `SameSite=Strict`, and `Secure` over HTTPS.
 - **CSRF:** state-changing requests (`POST`, `PUT`, `DELETE`) require a session-bound CSRF token.
 - **Headers:** `Content-Security-Policy` with `img-src 'self' data:` (data-URI QR codes and inline SVG without external hosts), `Strict-Transport-Security` under HTTPS, `X-Content-Type-Options: nosniff`.
 - **Audit:** administrative events are written without secrets to `/var/lib/saturn/activity.jsonl` and the `saturn.service` journal.

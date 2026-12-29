@@ -6,11 +6,11 @@
 
 | Library | Responsibility |
 | --- | --- |
-| `Saturn.Core` | Models, `DeepLinkCodec` (`saturn://v1?...` and subscription-only `sub=` links), TOML/JSON importers, `SubscriptionClient` (versioned JSON, revocation statuses, cache), rule matcher (GeoIP + IPv4/IPv6 CIDR), routing compiler, secure profile persistence |
-| `Saturn.Engine` | Engine discovery, SHA-256-verified engine downloads, version checks, process runner, structured log parsing |
-| `Saturn.Routing` | Local mixed HTTP/HTTPS CONNECT + SOCKS5 router, UDP relay, live rule reloads, lazy process lookup |
+| `Saturn.Core` | Models, `DeepLinkCodec` (`saturn://v1?...` and subscription-only `sub=` links), TOML/JSON importers, `SubscriptionClient` (versioned JSON, revocation statuses, cache), `ClientConfigWriter` (`ep.HasIpv6`-gated IPv6 routes), rule matcher (GeoIP + IPv4/IPv6 CIDR), routing compiler, secure profile persistence |
+| `Saturn.Engine` | Engine discovery, `SHA256SUMS.txt`-verified atomic engine downloads, version checks, process runner (fail-fast `EngineSignal.Error` + exit stream drain), structured log parsing |
+| `Saturn.Routing` | Local mixed HTTP/HTTPS CONNECT + SOCKS5 router (IPv4/IPv6 direct dials, HTTP `431`/`400` header guard, UDP control/cancellation monitoring, credential check for `AllowLanConnections`), live rule reloads, lazy process lookup |
 | `Saturn.Desktop` | Desktop VPN backend combining engine supervision with the routing layer |
-| `Saturn.AppLogic` | `ConnectionController`: serialized disconnect/reconnect, kill-switch preservation, proxy-mode gating, cancellable post-connect work |
+| `Saturn.AppLogic` | `ConnectionController` (cancellable subscription fetch, up to 5 reconnect attempts, stale `client-*.toml` cleanup, kill-switch preservation, proxy-mode gating) and `InviteFlow` (UI-thread marshaled profile updates) |
 | `Saturn.Presentation` | Shared MVVM ViewModels, commands, and `UiContract` (tabs, labels, palette) |
 
 ## Share-link and subscription flow

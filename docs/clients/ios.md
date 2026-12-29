@@ -18,11 +18,11 @@ Opening the same share link again refreshes the existing profile without duplica
 
 ## Features
 
-- **Keychain Sharing vault:** persistent `SecKeyChain` item with `AfterFirstUnlockThisDeviceOnly` accessibility, shared with the tunnel extension through keychain access groups, with a safe fallback for unsigned Simulator builds.
-- **Reliable tunnel lifecycle:** observes `NEVpnConnection` status changes, fails fast when connecting ends disconnected/invalid, awaits clean shutdown, and configures On-Demand Connect for the kill switch.
-- **TUN-only backend:** clamps MTU to a safe range and does not expose desktop proxy mode.
-- **UIKit interface:** Home, Servers, Routing, Logs, and Settings tabs; swipe-to-delete; VoiceOver labels on tabs and primary controls; dark/light themes; alerts and error reporting.
-- **Deep links:** share links and `saturn://v1` links are accepted through `CFBundleURLTypes`.
+- **Keychain Sharing vault:** persistent `SecKeyChain` item with `AfterFirstUnlockThisDeviceOnly` accessibility, shared with the tunnel extension through Team ID-prefixed keychain access groups on signed builds, with a persistent Simulator vault fallback for unsigned Simulator builds.
+- **Reliable tunnel lifecycle & IPv6 leak protection:** `PacketTunnelProvider` waits for `CONNECTED`/`FAILED` before completing `startTunnel`, tracks in-flight FFI calls via `DispatchGroup` before `saturn_client_destroy`, observes `defaultPath` for `saturn_client_notify_network_change`, reports live stats via `handleAppMessage`, disables On-Demand rules before user-initiated stop, and configures `NEIPv6Settings` (capturing IPv6 inside the tunnel when IPv6 is disabled, and excluding server endpoint IPs) to prevent cleartext IPv6 leaks.
+- **TUN-only backend:** clamps MTU to `576..1400`, normalizes DNS servers, honors included/excluded routes, and does not expose desktop proxy mode.
+- **UIKit interface:** Home, Servers, Routing, Logs, and Settings tabs; `UIAlertController` confirmation for swipe-to-delete, server switching, and rule import; VoiceOver labels on tabs and primary controls; dark/light/system themes; alerts and error reporting.
+- **Deep links:** share links and `saturn://v1` links are accepted through `CFBundleURLTypes` (including cold-start `LaunchOptionsUrlKey`).
 
 ## Build the native engine
 
@@ -38,7 +38,7 @@ rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 bash scripts/build-ffi.sh
 ```
 
-`build-ffi.sh` builds `saturn-ffi` in release mode for device `aarch64-apple-ios`, simulator `aarch64-apple-ios-sim`, and simulator `x86_64-apple-ios`, combines the simulator slices, and produces `third_party/saturn/SaturnCore.xcframework` with a device arm64 slice and a simulator arm64/x86_64 slice. If the optional `x86_64-apple-ios` target cannot be built, the script warns and continues with the arm64 simulator slice. Then compile the extension:
+`build-ffi.sh` builds `saturn-ffi` in release mode for device `aarch64-apple-ios`, simulator `aarch64-apple-ios-sim`, and simulator `x86_64-apple-ios`, combines the simulator slices, generates `module.modulemap` alongside `saturn_ffi.h`, and produces `third_party/saturn/SaturnCore.xcframework` with headers and module map in both slices. If the optional `x86_64-apple-ios` target cannot be built, the script warns and continues with the arm64 simulator slice. Then compile the extension:
 
 ```bash
 bash scripts/build-extension.sh
@@ -48,6 +48,6 @@ CI checks out `saturn` at `v1.0.0`, installs the Rust iOS targets, and runs `scr
 
 ## Build the app on macOS
 
-Requires macOS, Xcode, `xcodegen` (`brew install xcodegen`), and the .NET 10 iOS workload (`dotnet workload install ios`), with `SaturnCore.xcframework` built as above. `scripts/build-extension.sh` compiles the tunnel extension, synchronizes bundle versions from the app, and embeds the frameworks into the app bundle.
+Requires macOS, Xcode, `xcodegen` (`brew install xcodegen`), and the .NET 10 iOS workload (`dotnet workload install ios`), with `SaturnCore.xcframework` built as above. `scripts/build-extension.sh` compiles the tunnel extension, synchronizes `CFBundleShortVersionString` and `CFBundleVersion` from `Saturn.app/Info.plist`, and embeds `SaturnTunnel.appex` into `Saturn.app/PlugIns`.
 
 See the [Releases page](https://github.com/saturn-vpn/saturn-client-ios/releases) for current build artifacts and [Shared Core](/clients/shared-core) for subscription behavior.

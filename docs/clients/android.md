@@ -20,11 +20,11 @@ Opening the same link again refreshes the existing profile instead of creating a
 
 ## Features
 
-- **Android Keystore encryption:** a hardware-backed (where available) AES-256-GCM key wraps a persistent 32-byte master key in private shared preferences, protecting saved passwords and subscriptions across restarts.
-- **Foreground service compliance:** `SaturnVpnService` calls `startForeground` with the appropriate foreground-service type before inspecting config on Always-On restarts. Android 13+ may ask for the `POST_NOTIFICATIONS` permission.
+- **Android Keystore encryption:** a hardware-backed (where available) AES-256-GCM key wraps a persistent 32-byte master key in private shared preferences (fail-closed) and encrypts the persisted Always-On tunnel config, protecting saved passwords and subscriptions across restarts.
+- **Foreground service & Always-On compliance:** `SaturnVpnService` calls `startForeground` with `FOREGROUND_SERVICE_TYPE_SPECIAL_USE` before inspecting config; on Always-On restarts (`android.net.VpnService`), it loads the Keystore-encrypted persisted config or stops cleanly with `STATE_FAILED` if unconfigured. Android 13+ may ask for `POST_NOTIFICATIONS`.
 - **Credential hygiene:** reconnect metadata strips the VPN password; it is cleared on stop or revocation.
-- **Network controls:** IPv6 toggle, kill switch, neutral fallback DNS (`1.1.1.1` / `1.0.0.1`), and socket protection via `VpnService.protect()`.
-- **Native UI:** Home, Servers, Routing, Logs, and Settings tabs; long-press delete; TalkBack labels; adaptive launcher icons; dark/light themes and notification controls.
+- **Network controls:** IPv6 toggle, disallowed-bypass tunneling while active plus a Settings shortcut to Android VPN settings (*Always-On VPN* / *Block connections without VPN*), `:port` DNS stripping with neutral fallback DNS (`1.1.1.1` / `1.0.0.1`), and socket protection via `VpnService.protect()`.
+- **Native UI:** Home, Servers, Routing, Logs, and Settings tabs (Theme Dark/Light/System, Auto-reconnect, Stealth mode, Default transport, Allow IPv6, TUN MTU, Kill switch, Android VPN settings); confirmation dialogs for delete, server switch, and rule import; live stats via `SaturnClient.getStats()`; TalkBack labels and adaptive launcher icons.
 - **Deep links:** share links and `saturn://v1` links are handled through the `VIEW` intent filter (`singleTask`).
 - **TUN-only backend:** Android uses `VpnService`; the desktop proxy mode is not exposed on Android.
 
