@@ -1,6 +1,6 @@
 # Shared Core (`saturn-client-shared`)
 
-`saturn-client-shared` provides the portable **`net10.0`** libraries reused across Windows, macOS, Android, and iOS via the `shared/` git submodule. Current source version: **2.0.0**.
+`saturn-client-shared` provides the portable **`net10.0`** libraries reused across Windows, macOS, Android, and iOS via the `shared/` git submodule. Current source version: **2.0.1**.
 
 ## Assemblies
 

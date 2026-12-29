@@ -2,7 +2,7 @@
 
 Security across **Saturn** relies on standard cryptographic primitives, least-privilege OS boundaries, explicit share-link lifecycle controls, and fail-closed defaults.
 
-## Protocol security (`saturn` v1.0.0)
+## Protocol security (`saturn` v1.0.1)
 
 - **Standard TLS 1.3 + QUIC v1:** `quinn` and `rustls` with the `ring` provider. No custom ciphers or home-grown key exchange.
 - **TLS 1.3 channel binding:** `saturn-auth-v2` binds every Ed25519 `AuthRequest` signature to RFC 8446 §7.5 `export_keying_material(label="EXPORTER-saturn-auth-v1", context="")`, preventing credential relay across TLS sessions.

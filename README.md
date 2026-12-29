@@ -20,9 +20,9 @@ npm run docs:build
 ## Coverage
 
 - **Guide** — Getting Started (server owner, user, access management), Architecture, Security Model
-- **SATURN Protocol (`v1.0.0`)** — QUIC/H3 + TCP/TLS H2 transport, wire specification, CLI guide, comparison & roadmap
+- **SATURN Protocol (`v1.0.1`)** — QUIC/H3 + TCP/TLS H2 transport, wire specification, CLI guide, comparison & roadmap
 - **Control Panel (`saturn-panel`)** — One-command install with first node and owner invite, stable `/s/<token>` share links, operations, Xray routing, Go `saturn-server-panel`, API reference
-- **Native Clients (`v2.0.0`)** — Windows (WPF), macOS (Avalonia), Android (`VpnService`), iOS (`NetworkExtension`), and the `.NET 10` shared core
+- **Native Clients (`v2.0.1`)** — Windows (WPF), macOS (Avalonia), Android (`VpnService`), iOS (`NetworkExtension`), and the `.NET 10` shared core
 - **Contributing** — Local build instructions and release conventions
 
 ## Repository layout

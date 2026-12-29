@@ -24,7 +24,7 @@ sudo bash /tmp/saturn-server-panel-install.sh
 What the installer does:
 
 1. Downloads `saturn-linux-<arch>.tar.xz` and its adjacent `.sha256` file from the latest `saturn-panel` release, verifies the panel archive checksum, extracts the `saturn` binary, and checks that it runs.
-2. Downloads `SHA256SUMS.txt` and `saturn-linux-<arch>-v1.0.0.tar.gz` from the [`saturn-vpn/saturn` `v1.0.0` release](https://github.com/saturn-vpn/saturn/releases/tag/v1.0.0) (`x86_64` or `aarch64`), verifies the checksum from `SHA256SUMS.txt`, extracts `saturn-server`, and checks that it runs. The SATURN Endpoint archive must be published in that `v1.0.0` release with a matching entry in `SHA256SUMS.txt`; if the entry for the current architecture is missing, the installer stops and lists the available assets.
+2. Downloads `SHA256SUMS.txt` and `saturn-linux-<arch>-v1.0.1.tar.gz` from the [`saturn-vpn/saturn` `v1.0.1` release](https://github.com/saturn-vpn/saturn/releases/tag/v1.0.1) (`x86_64` or `aarch64`), verifies the checksum from `SHA256SUMS.txt`, extracts `saturn-server`, and checks that it runs. The SATURN Endpoint archive must be published in that `v1.0.1` release with a matching entry in `SHA256SUMS.txt`; if the entry for the current architecture is missing, the installer stops and lists the available assets.
 3. Creates the unprivileged `saturn-server-panel` system user, installs `/opt/saturn-server-panel/{saturn,saturn-server}`, the `saturn-server-panel.service` systemd unit, and the `/usr/local/bin/saturn` CLI symlink; picks a free loopback port in `8080–8180`; initializes `/var/lib/saturn-server-panel`.
 4. Starts the service and waits until `http://127.0.0.1:<port>/login` responds and the service is active. If a fresh install fails, it removes the unit, symlink, files, state, and system user/group it created.
 
@@ -36,7 +36,7 @@ What the installer does:
 sudo bash install.sh /path/to/saturn-linux-amd64.tar.xz
 ```
 
-The archive must be named `saturn-linux-<arch>.tar.xz` and have an adjacent `.sha256` file; when running from the `saturn-panel` repository the script is `saturn-server-panel/scripts/install.sh`. The SATURN Endpoint is still downloaded and verified from its `v1.0.0` GitHub release as described above.
+The archive must be named `saturn-linux-<arch>.tar.xz` and have an adjacent `.sha256` file; when running from the `saturn-panel` repository the script is `saturn-server-panel/scripts/install.sh`. The SATURN Endpoint is still downloaded and verified from its `v1.0.1` GitHub release as described above.
 
 ### What you should see
 

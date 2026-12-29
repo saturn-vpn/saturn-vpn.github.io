@@ -27,7 +27,7 @@ features:
     title: Stable Share Links
     details: Send https://<host>/s/<token>. Browsers see an invite page with Open in Saturn; the Saturn app receives a JSON subscription and updates in place.
   - icon: 🌙
-    title: SATURN v1.0.0 Protocol
+    title: SATURN v1.0.1 Protocol
     details: Rust transport with QUIC/HTTP3 and TCP/TLS H2 fallback, TLS 1.3 channel-bound Ed25519 identity, decoy responders, padding, TUN, and SSRF egress filtering.
   - icon: 🖥️
     title: Four Native Clients
@@ -102,13 +102,13 @@ Versions below are the source versions in each repository's `main` branch; downl
 
 | Component | Repository | Version | Stack | Docs |
 | --- | --- | --- | --- | --- |
-| **SATURN Protocol** | [saturn-vpn/saturn](https://github.com/saturn-vpn/saturn) | `v1.0.0` | Rust, QUIC/H3 + TCP/TLS H2, Ed25519, TUN | [Protocol →](/protocol/) |
-| **Control Panel** | [saturn-vpn/saturn-panel](https://github.com/saturn-vpn/saturn-panel) | Releases | Python panel + Go `saturn-server-panel` | [Panel →](/panel/) |
-| **Windows Client** | [saturn-vpn/saturn-client-windows](https://github.com/saturn-vpn/saturn-client-windows) | `v2.0.0` | .NET 10, WPF, Wintun, DPAPI | [Windows →](/clients/windows) |
-| **macOS Client** | [saturn-vpn/saturn-client-macos](https://github.com/saturn-vpn/saturn-client-macos) | `v2.0.0` | .NET 10, Avalonia 11, Keychain | [macOS →](/clients/macos) |
-| **Android Client** | [saturn-vpn/saturn-client-android](https://github.com/saturn-vpn/saturn-client-android) | `v2.0.0` | .NET 10 Android, `VpnService`, Keystore | [Android →](/clients/android) |
-| **iOS Client** | [saturn-vpn/saturn-client-ios](https://github.com/saturn-vpn/saturn-client-ios) | `v2.0.0` | .NET 10 iOS, `NEPacketTunnelProvider` | [iOS →](/clients/ios) |
-| **Shared Client Core** | [saturn-vpn/saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) | `v2.0.0` | Portable `net10.0` libraries | [Shared Core →](/clients/shared-core) |
+| **SATURN Protocol** | [saturn-vpn/saturn](https://github.com/saturn-vpn/saturn) | `v1.0.1` | Rust, QUIC/H3 + TCP/TLS H2, Ed25519, TUN | [Protocol →](/protocol/) |
+| **Control Panel** | [saturn-vpn/saturn-panel](https://github.com/saturn-vpn/saturn-panel) | `26.12.29` | Python panel + Go `saturn-server-panel` | [Panel →](/panel/) |
+| **Windows Client** | [saturn-vpn/saturn-client-windows](https://github.com/saturn-vpn/saturn-client-windows) | `v2.0.1` | .NET 10, WPF, Wintun, DPAPI | [Windows →](/clients/windows) |
+| **macOS Client** | [saturn-vpn/saturn-client-macos](https://github.com/saturn-vpn/saturn-client-macos) | `v2.0.1` | .NET 10, Avalonia 11, Keychain | [macOS →](/clients/macos) |
+| **Android Client** | [saturn-vpn/saturn-client-android](https://github.com/saturn-vpn/saturn-client-android) | `v2.0.1` | .NET 10 Android, `VpnService`, Keystore | [Android →](/clients/android) |
+| **iOS Client** | [saturn-vpn/saturn-client-ios](https://github.com/saturn-vpn/saturn-client-ios) | `v2.0.1` | .NET 10 iOS, `NEPacketTunnelProvider` | [iOS →](/clients/ios) |
+| **Shared Client Core** | [saturn-vpn/saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) | `v2.0.1` | Portable `net10.0` libraries | [Shared Core →](/clients/shared-core) |
 
 ## License
 

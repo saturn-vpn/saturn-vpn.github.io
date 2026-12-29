@@ -14,14 +14,14 @@ The **Saturn** ecosystem separates control plane administration, transport engin
                                 ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         Transport Layer                              │
-│  SATURN v1.0.0 (Rust: saturn-core + saturn-node)                     │
+│  SATURN v1.0.1 (Rust: saturn-core + saturn-node)                     │
 │  QUIC/HTTP3 + TCP/TLS 1.3 MuxFrame fallback · TLS 1.3 Ed25519 auth   │
 │  decoy responders · SOCKS5/HTTP CONNECT · TUN · loopback admin API   │
 └───────────────────────────────┬──────────────────────────────────────┘
                                 │ engine process, C-ABI, or JNI (saturn-ffi)
                                 ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│                Shared Portable Client Core (.NET 10, v2.0.0)         │
+│                Shared Portable Client Core (.NET 10, v2.0.1)         │
 │  Saturn.Core · Saturn.Engine · Saturn.Routing · Saturn.Desktop       │
 │  Saturn.AppLogic · Saturn.Presentation (UiContract)                  │
 └──────┬─────────────────┬──────────────────┬─────────────────┬────────┘
@@ -41,7 +41,7 @@ The `saturn-panel` repository ships two deployment models:
 
 Both panels generate `server.toml` / `devices.toml` for the Saturn endpoint and expose a public share route `/s/<token>` when an HTTPS origin is configured. The Python panel derives that origin from the HTTPS request (behind Caddy); the Go panel uses the configured Public HTTPS URL. The Python panel is the primary one-command path; the Go panel is the compact multi-inbound alternative.
 
-### 2. Transport engine (`saturn` v1.0.0)
+### 2. Transport engine (`saturn` v1.0.1)
 
 - **Rust workspace:** `saturn-core` (wire codecs, Ed25519 TLS 1.3 channel binding, grants, policy/accounting, URI codec, CIDR math), `saturn-node` (QUIC/H3 + TCP/TLS `MuxFrame` fallback, decoys, padding, SOCKS5/HTTP CONNECT, TUN, admin API, CLI binaries), and `saturn-ffi` (C-ABI and Android JNI).
 - **Dual transport:** QUIC v1 over UDP is primary; TCP/TLS 1.3 (`TCP_AUTH_PREFACE` + binary `MuxFrame` multiplexing with `h2`/`http/1.1` ALPN) serves as fallback when UDP is blocked. Both share the same endpoint and authentication.
@@ -65,7 +65,7 @@ Owner                    Browser                    Saturn client
 
 The same HTTPS URL is stable across endpoint address, key, and certificate changes. Rotating the password changes only the credentials returned by the subscription; revoking the link changes the token and invalidates the old URL.
 
-### 4. Client architecture (`saturn-client-shared` v2.0.0)
+### 4. Client architecture (`saturn-client-shared` v2.0.1)
 
 All four clients share plain `net10.0` libraries through the `shared/` git submodule. Architecture unit tests enforce that no WPF, WinForms, Avalonia, UIKit, or Android references leak into portable assemblies.
 

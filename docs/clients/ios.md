@@ -1,6 +1,6 @@
 # iOS Client (`saturn-client-ios`)
 
-An open-source native iOS VPN client built with **.NET 10 for iOS (UIKit)** and `NEPacketTunnelProvider`, powered by the shared SATURN engine (`SaturnCore.xcframework`) inside the packet tunnel extension. Current source version: **2.0.0**.
+An open-source native iOS VPN client built with **.NET 10 for iOS (UIKit)** and `NEPacketTunnelProvider`, powered by the shared SATURN engine (`SaturnCore.xcframework`) inside the packet tunnel extension. Current source version: **2.0.1**.
 
 ## Install
 
@@ -26,7 +26,7 @@ Opening the same share link again refreshes the existing profile without duplica
 
 ## Build the native engine
 
-Building the packet tunnel extension requires `third_party/saturn/SaturnCore.xcframework`, built from `saturn/crates/saturn-ffi` (SATURN v1.0.0). The framework is generated at build time and is not committed to the repository.
+Building the packet tunnel extension requires `third_party/saturn/SaturnCore.xcframework`, built from `saturn/crates/saturn-ffi` (SATURN v1.0.1). The framework is generated at build time and is not committed to the repository.
 
 Requirements: macOS with Xcode (`xcodebuild`, `xcrun`, `lipo`), Rust, a `saturn` checkout next to this repository (`../saturn`) or `SATURN_SRC=/path/to/saturn`, and the iOS Rust targets:
 
@@ -44,7 +44,7 @@ bash scripts/build-ffi.sh
 bash scripts/build-extension.sh
 ```
 
-CI checks out `saturn` at `v1.0.0`, installs the Rust iOS targets, and runs `scripts/build-ffi.sh` before `scripts/build-extension.sh`. Native engine builds require macOS with Xcode and are not performed on Windows; use macOS or rely on CI.
+CI checks out `saturn` at `v1.0.1`, installs the Rust iOS targets, and runs `scripts/build-ffi.sh` before `scripts/build-extension.sh`. Native engine builds require macOS with Xcode and are not performed on Windows; use macOS or rely on CI.
 
 ## Build the app on macOS
 

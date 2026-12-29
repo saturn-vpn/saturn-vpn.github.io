@@ -1,6 +1,6 @@
 # Windows Client (`saturn-client-windows`)
 
-A modern, minimal Saturn VPN client for Windows 10/11 (x64) built with **WPF** and **.NET 10**. Current source version: **2.0.0**.
+A modern, minimal Saturn VPN client for Windows 10/11 (x64) built with **WPF** and **.NET 10**. Current source version: **2.0.1**.
 
 <div class="screenshot-grid">
   <img src="/images/screenshot-dark.png" alt="Saturn Windows dark theme" />

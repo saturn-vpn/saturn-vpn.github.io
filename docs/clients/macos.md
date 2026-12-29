@@ -1,6 +1,6 @@
 # macOS Client (`saturn-client-macos`)
 
-A minimal open-source Saturn VPN client for **Apple Silicon** and **Intel** Macs built with **Avalonia 11** and **.NET 10**. Current source version: **2.0.0**.
+A minimal open-source Saturn VPN client for **Apple Silicon** and **Intel** Macs built with **Avalonia 11** and **.NET 10**. Current source version: **2.0.1**.
 
 ## Install
 

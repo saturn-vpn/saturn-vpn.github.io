@@ -1,6 +1,6 @@
 # SATURN Protocol Overview
 
-**SATURN** (`v1.0.0`, [`saturn-vpn/saturn`](https://github.com/saturn-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3** fallback (`h2`/`http/1.1` ALPN, `TCP_AUTH_PREFACE` + binary `MuxFrame`), **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
+**SATURN** (`v1.0.1`, [`saturn-vpn/saturn`](https://github.com/saturn-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3** fallback (`h2`/`http/1.1` ALPN, `TCP_AUTH_PREFACE` + binary `MuxFrame`), **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
 
 ## Design goals
 
@@ -19,7 +19,7 @@
 | `crates/saturn-node` | QUIC/H3 + TCP/TLS H2 server and client, decoy responders, handshake padding, BBR congestion control, SOCKS5/HTTP CONNECT proxy, TUN stack, loopback admin API, `saturn-server` and `saturn-client` |
 | `crates/saturn-ffi` | C-ABI (`saturn_ffi.h`) and Android JNI bindings (`org.saturn.core.SaturnClient`) for embedding the engine in native clients |
 
-## What works in v1.0.0
+## What works in v1.0.1
 
 - QUIC/HTTP3 and TCP/TLS H2 fallback transports with client `transport = auto|quic|tcp`
 - TLS 1.3 channel-bound mutual auth (`EXPORTER-saturn-auth-v1`) on Stream 0, bounded replay cache, and consumed `EnrollmentGrant` tracking

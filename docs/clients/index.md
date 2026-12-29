@@ -31,7 +31,7 @@ A share link is a password: keep it out of screenshots and public chats.
 
 Versions below are the source versions in each repository's `main` branch. Install files and checksums are published on each repository's Releases page.
 
-| Feature | [Windows](/clients/windows) (`v2.0.0`) | [macOS](/clients/macos) (`v2.0.0`) | [Android](/clients/android) (`v2.0.0`) | [iOS](/clients/ios) (`v2.0.0`) |
+| Feature | [Windows](/clients/windows) (`v2.0.1`) | [macOS](/clients/macos) (`v2.0.1`) | [Android](/clients/android) (`v2.0.1`) | [iOS](/clients/ios) (`v2.0.1`) |
 | --- | --- | --- | --- | --- |
 | **UI framework** | WPF (`net10.0-windows`) | Avalonia 11 (`net10.0`) | Native Android views (`net10.0-android`) | UIKit (`net10.0-ios`) |
 | **Connection modes** | Apps & Web proxy; Whole Device TUN (Wintun, UAC) | Apps & Web proxy; Whole Device TUN (elevation prompt) | TUN only (`VpnService`) | TUN only (`NEPacketTunnelProvider`) |

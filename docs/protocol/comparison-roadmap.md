@@ -2,7 +2,7 @@
 
 ## Protocol comparison
 
-| Property | SATURN (`v1.0.0`) | WireGuard | Shadowsocks / VLESS |
+| Property | SATURN (`v1.0.1`) | WireGuard | Shadowsocks / VLESS |
 | --- | --- | --- | --- |
 | Primary transport | QUIC/HTTP3 over UDP + TCP/TLS 1.3 fallback (`h2`/`http/1.1` ALPN, `MuxFrame`) | Raw UDP (Noise_IK) | TCP/UDP/WS/gRPC/XHTTP |
 | Authentication | TLS 1.3 channel-bound Ed25519 + one-use enrollment grants + device policy | Static Curve25519 keys | PSK / UUID |
@@ -27,7 +27,7 @@ SATURN deliberately does not invent the cryptographic handshake, AEAD, key excha
 
 ## Roadmap status
 
-All milestones through **v1.0.0** are complete. There are no committed future versions; follow the [issue tracker](https://github.com/saturn-vpn/saturn/issues) for new work.
+All milestones through **v1.0.1** are complete. There are no committed future versions; follow the [issue tracker](https://github.com/saturn-vpn/saturn/issues) for new work.
 
 | Milestone | Deliverable | Status |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # CLI & Deployment Guide
 
-`saturn-server` and `saturn-client` are the reference Rust binaries for **SATURN v1.0.0**. Download a release archive from the [saturn Releases page](https://github.com/saturn-vpn/saturn/releases/latest), verify its SHA-256 against the release's `SHA256SUMS.txt`, and extract it. Archives are named `saturn-<slug>-<tag>.tar.gz` (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `macos-universal`).
+`saturn-server` and `saturn-client` are the reference Rust binaries for **SATURN v1.0.1**. Download a release archive from the [saturn Releases page](https://github.com/saturn-vpn/saturn/releases/latest), verify its SHA-256 against the release's `SHA256SUMS.txt`, and extract it. Archives are named `saturn-<slug>-<tag>.tar.gz` (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `macos-universal`).
 
 The examples below run on one host. A device must be listed in `devices.toml` **before** it can connect; `saturn-server export --device <name>` only labels the exported link and does not enroll the device.
 
@@ -139,7 +139,7 @@ For supervised or production use, save the client configuration as `client.toml`
 | `saturn-client` | `--server <host:port>`, `--sni <name>`, `--pin-sha256 <hex>`, `--pin-file <path>`, `--transport <auto\|quic\|tcp>` | Override endpoint or transport |
 | `saturn-client` | `--device-key-file <path>`, `--device-key <hex>` | Supply the device private key |
 | `saturn-client` | `--listen <addr:port>`, `--events <text\|json>`, `--stdin-shutdown` | Local SOCKS5 listener, telemetry, supervised shutdown |
-| Both | `--version`, `--help` | Print version (`1.0.0`) or usage |
+| Both | `--version`, `--help` | Print version (`1.0.1`) or usage |
 
 ## Admin API and live reload
 
