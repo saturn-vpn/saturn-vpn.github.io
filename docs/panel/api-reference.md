@@ -1,3 +1,7 @@
+---
+description: Content negotiation and subscription JSON v1 contract for /s/<token>, HTTP security headers, panel API authentication, and rate limits.
+---
+
 # API & Security Reference
 
 ## Public share endpoint (`/s/<token>`)

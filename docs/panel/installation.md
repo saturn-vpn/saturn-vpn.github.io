@@ -1,3 +1,7 @@
+---
+description: Install the primary Python saturn-panel with one command, configure managed HTTPS via Caddy or HTTP mode, and recover panel credentials.
+---
+
 # Panel Installation
 
 `saturn-panel` is the primary Python control panel for Saturn. One command installs it as a `systemd` service, verifies the release archive checksum, and prepares your first connection.

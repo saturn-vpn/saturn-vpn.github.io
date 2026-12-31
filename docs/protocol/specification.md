@@ -1,3 +1,7 @@
+---
+description: Wire specification for SATURN v1.0.0 covering QUIC v1 and TCP/TLS 1.3 MuxFrame transport, saturn-auth-v2 channel binding, and control stream framing.
+---
+
 # Wire Specification (v1.0.0)
 
 This page summarizes the **SATURN v1.0.0** wire protocol. The full repository specification is [`saturn/docs/SPEC.md`](https://github.com/saturn-vpn/saturn/blob/main/docs/SPEC.md).

@@ -1,3 +1,7 @@
+---
+description: Security architecture of Saturn across TLS 1.3 channel-bound Ed25519 auth, SSRF egress ACLs, revocable share links, panel hardening, and OS secret vaults.
+---
+
 # Security Model
 
 Security across **Saturn** relies on standard cryptographic primitives, least-privilege OS boundaries, explicit share-link lifecycle controls, and fail-closed defaults.

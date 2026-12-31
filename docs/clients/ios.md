@@ -1,3 +1,7 @@
+---
+description: Install and build Saturn for iOS (.NET 10 UIKit, NEPacketTunnelProvider, Keychain Sharing, SaturnCore.xcframework) with share links and On-Demand VPN.
+---
+
 # iOS Client (`saturn-client-ios`)
 
 An open-source native iOS VPN client built with **.NET 10 for iOS (UIKit)** and `NEPacketTunnelProvider`, powered by the shared SATURN engine (`SaturnCore.xcframework`) inside the packet tunnel extension. Current source version: **2.0.1**.

@@ -1,3 +1,7 @@
+---
+description: Self-hosted Python and Go control panels for Saturn endpoints with one-command HTTPS setup, revocable share links, Xray routing, and backups.
+---
+
 # Control Panel (`saturn-panel`)
 
 **`saturn-panel`** is the self-hosted control plane for Saturn. It manages a Saturn endpoint, issues stable share links for clients, and bundles Xray routing, backups, and updates. The same repository contains **`saturn-server-panel`**, an independent compact Go panel for multi-inbound deployments.

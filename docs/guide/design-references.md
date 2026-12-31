@@ -1,3 +1,7 @@
+---
+description: Primary-source onboarding patterns behind Saturn's one-command installer, stable share links, credential rotation vs revocation, and documented roadmap gaps.
+---
+
 # One-click onboarding: verified practices
 
 This page records the primary-source patterns behind Saturn's onboarding flow — one install command, one share link, one **Connect** button. Sources were checked on 27 December 2026 and link to vendor documentation, installers, and official panel configuration files.

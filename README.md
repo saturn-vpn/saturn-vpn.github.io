@@ -2,6 +2,24 @@
   <img src="https://raw.githubusercontent.com/saturn-vpn/.github/main/assets/banners/saturn-vpn.github.io.svg" alt="Saturn Documentation" width="100%" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/saturn-vpn/saturn-vpn.github.io/actions/workflows/deploy.yml"><img src="https://github.com/saturn-vpn/saturn-vpn.github.io/actions/workflows/deploy.yml/badge.svg" alt="Deploy Docs" /></a>
+  <a href="https://saturn-vpn.github.io/"><img src="https://img.shields.io/badge/docs-saturn--vpn.github.io-8B5CF6" alt="Live Docs" /></a>
+  <a href="https://github.com/saturn-vpn/.github/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-10D99B" alt="License" /></a>
+</p>
+
+<p align="center">
+  <a href="https://saturn-vpn.github.io/">Website</a> ·
+  <a href="https://saturn-vpn.github.io/guide/getting-started">Getting Started</a> ·
+  <a href="https://github.com/saturn-vpn/saturn">Protocol</a> ·
+  <a href="https://github.com/saturn-vpn/saturn-panel">Panel</a> ·
+  <a href="https://github.com/saturn-vpn/saturn-client-windows">Windows</a> ·
+  <a href="https://github.com/saturn-vpn/saturn-client-macos">macOS</a> ·
+  <a href="https://github.com/saturn-vpn/saturn-client-android">Android</a> ·
+  <a href="https://github.com/saturn-vpn/saturn-client-ios">iOS</a> ·
+  <a href="https://github.com/saturn-vpn/saturn-client-shared">Shared Core</a>
+</p>
+
 # Saturn Documentation
 
 Source repository for the official English documentation site at **[https://saturn-vpn.github.io/](https://saturn-vpn.github.io/)**, built with [VitePress](https://vitepress.dev/) and automatically deployed via GitHub Pages.

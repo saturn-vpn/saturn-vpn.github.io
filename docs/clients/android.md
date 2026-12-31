@@ -1,3 +1,7 @@
+---
+description: Install and build Saturn for Android (.NET 10, VpnService, Android Keystore, JNI) with Always-On VPN support, share links, and APK/AAB builds.
+---
+
 # Android Client (`saturn-client-android`)
 
 An open-source native Android VPN client built with **.NET 10 for Android** and Android `VpnService`, powered by the shared SATURN engine (`libsaturn_android.so` via JNI). Current source version: **2.0.1**.

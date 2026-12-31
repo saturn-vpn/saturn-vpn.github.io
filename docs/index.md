@@ -1,5 +1,8 @@
 ---
 layout: home
+title: Saturn — One Command. One Link. One Connect Button.
+titleTemplate: false
+description: Install a private Saturn VPN in one command with managed HTTPS, share one stable invite link, and connect from Windows, macOS, Android, or iOS.
 
 hero:
   name: Saturn

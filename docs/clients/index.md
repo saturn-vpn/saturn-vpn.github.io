@@ -1,3 +1,7 @@
+---
+description: Compare native Saturn VPN clients for Windows, macOS, Android, and iOS, share-link onboarding, subscription states, and official Releases links.
+---
+
 # Native Clients
 
 All four Saturn clients share the portable **`.NET 10` core** ([`saturn-client-shared`](/clients/shared-core)), the same connection flow, and the same share-link format.

@@ -1,3 +1,7 @@
+---
+description: Install and operate saturn-server-panel, the zero-dependency Go multi-inbound control panel with isolated endpoints, API tokens, and share links.
+---
+
 # Go Server Panel (`saturn-server-panel`)
 
 `saturn-server-panel` is an independent, zero-dependency Go control panel in [`saturn-vpn/saturn-panel`](https://github.com/saturn-vpn/saturn-panel) under `saturn-server-panel/`. It uses only the Go standard library, embeds its web UI into one static binary, and isolates each **Inbound** as its own Saturn endpoint process and certificate bundle.

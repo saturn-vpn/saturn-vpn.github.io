@@ -2,6 +2,18 @@ import { defineConfig } from 'vitepress'
 
 const siteUrl = 'https://saturn-vpn.github.io'
 const orgUrl = 'https://github.com/saturn-vpn'
+const defaultTitle = 'Saturn — One Command. One Link. One Connect Button.'
+const defaultDescription =
+  'Install a private Saturn VPN in one command, share one stable HTTPS link, and connect from Windows, macOS, Android, or iOS.'
+
+function getCleanPath(relativePath: string): string {
+  if (relativePath === 'index.md') return '/'
+  if (relativePath === '404.md') return '/404.html'
+  if (relativePath.endsWith('/index.md')) {
+    return '/' + relativePath.slice(0, -'index.md'.length)
+  }
+  return '/' + relativePath.replace(/\.md$/, '')
+}
 
 export default defineConfig({
   title: 'Saturn',
@@ -18,13 +30,8 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#0B0F1A' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Saturn' }],
-    ['meta', { property: 'og:title', content: 'Saturn — One Command. One Link. One Connect Button.' }],
-    ['meta', { property: 'og:description', content: 'Install a private Saturn VPN in one command, share one stable HTTPS link, and connect from Windows, macOS, Android, or iOS.' }],
-    ['meta', { property: 'og:url', content: `${siteUrl}/` }],
     ['meta', { property: 'og:image', content: `${siteUrl}/og-image.png` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'Saturn — One Command. One Link. One Connect Button.' }],
-    ['meta', { name: 'twitter:description', content: 'SATURN v1.0 protocol, one-command self-hosted panel, stable share links, and native cross-platform clients.' }],
     ['meta', { name: 'twitter:image', content: `${siteUrl}/og-image.png` }],
     [
       'script',
@@ -42,6 +49,29 @@ export default defineConfig({
       }),
     ],
   ],
+  transformHead({ pageData }) {
+    const cleanPath = getCleanPath(pageData.relativePath)
+    const canonicalUrl = `${siteUrl}${cleanPath}`
+    const rawTitle = (pageData.frontmatter.title as string | undefined) || pageData.title || ''
+    const isHome = pageData.relativePath === 'index.md'
+    const metaTitle = isHome
+      ? rawTitle || defaultTitle
+      : rawTitle
+        ? `${rawTitle} | Saturn`
+        : defaultTitle
+    const metaDescription =
+      (pageData.frontmatter.description as string | undefined) ||
+      (isHome ? defaultDescription : pageData.description || defaultDescription)
+
+    return [
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+      ['meta', { property: 'og:title', content: metaTitle }],
+      ['meta', { property: 'og:description', content: metaDescription }],
+      ['meta', { name: 'twitter:title', content: metaTitle }],
+      ['meta', { name: 'twitter:description', content: metaDescription }],
+    ]
+  },
   themeConfig: {
     logo: '/logo.svg',
     siteTitle: 'Saturn',

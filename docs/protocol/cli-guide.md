@@ -1,3 +1,7 @@
+---
+description: Step-by-step guide to generating server and device keys, configuring server.toml and devices.toml, and running saturn-server and saturn-client.
+---
+
 # CLI & Deployment Guide
 
 `saturn-server` and `saturn-client` are the reference Rust binaries for **SATURN v1.0.1**. Download a release archive from the [saturn Releases page](https://github.com/saturn-vpn/saturn/releases/latest), verify its SHA-256 against the release's `SHA256SUMS.txt`, and extract it. Archives are named `saturn-<slug>-<tag>.tar.gz` (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `macos-universal`).

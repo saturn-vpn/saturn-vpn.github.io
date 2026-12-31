@@ -1,3 +1,7 @@
+---
+description: Deploy a private Saturn VPN server in one command, open a stable HTTPS share link on any device, and manage or revoke client access from the panel.
+---
+
 # Getting Started
 
 Three steps: **install the panel as the owner**, **open one share link as a user**, and **manage access from the panel**. With a domain and DNS already pointed at the server, the first connection takes about five minutes.

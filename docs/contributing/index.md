@@ -1,3 +1,7 @@
+---
+description: Local build, lint, test, and native mobile engine commands plus release and line-ending conventions across all Saturn repositories.
+---
+
 # Contributing & Building
 
 Contributions are welcome across every **Saturn** repository. Please read our [Code of Conduct](https://github.com/saturn-vpn/.github/blob/main/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/saturn-vpn/.github/blob/main/CONTRIBUTING.md) before opening a pull request.

@@ -1,3 +1,7 @@
+---
+description: How the Saturn control panels, Rust SATURN v1.0.1 transport engine, stable share-link subscriptions, and shared .NET 10 client core fit together.
+---
+
 # Architecture
 
 The **Saturn** ecosystem separates control plane administration, transport engines, portable client logic, and native OS integration into independently releasable repositories. For the onboarding rationale and current gaps, see [Design References](/guide/design-references).

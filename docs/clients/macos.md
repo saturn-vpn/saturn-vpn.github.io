@@ -1,3 +1,7 @@
+---
+description: Install and use Saturn for macOS (Avalonia 11, .NET 10) on Apple Silicon and Intel Macs with Keychain vault, proxy/TUN modes, and share links.
+---
+
 # macOS Client (`saturn-client-macos`)
 
 A minimal open-source Saturn VPN client for **Apple Silicon** and **Intel** Macs built with **Avalonia 11** and **.NET 10**. Current source version: **2.0.1**.

@@ -1,3 +1,7 @@
+---
+description: Architecture and tests of saturn-client-shared v2.0.1 — portable .NET 10 libraries for deep links, subscriptions, routing, engine, and UiContract.
+---
+
 # Shared Core (`saturn-client-shared`)
 
 `saturn-client-shared` provides the portable **`net10.0`** libraries reused across Windows, macOS, Android, and iOS via the `shared/` git submodule. Current source version: **2.0.1**.

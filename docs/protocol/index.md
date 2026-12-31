@@ -1,3 +1,7 @@
+---
+description: Overview of SATURN v1.0.1 — a Rust VPN protocol with QUIC/HTTP3 and TCP/TLS 1.3 fallback, TLS-bound Ed25519 identity, decoy responders, and TUN.
+---
+
 # SATURN Protocol Overview
 
 **SATURN** (`v1.0.1`, [`saturn-vpn/saturn`](https://github.com/saturn-vpn/saturn)) is an open-source, self-contained encrypted VPN transport protocol and node implementation written in **Rust**. It combines **QUIC/HTTP3** over UDP with a **TCP/TLS 1.3** fallback (`h2`/`http/1.1` ALPN, `TCP_AUTH_PREFACE` + binary `MuxFrame`), **TLS 1.3 channel-bound Ed25519** device identity, active-probe decoys, and a user-space TUN stack.
