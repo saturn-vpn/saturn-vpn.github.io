@@ -8,6 +8,10 @@ description: Install and operate saturn-server-panel, the zero-dependency Go mul
 
 The Python panel is the primary "one command, first node and owner client" installer. The Go panel is the compact alternative when you need multiple isolated inbounds or a minimal footprint.
 
+<div class="screenshot-grid-wide">
+  <img src="/images/go-panel-overview.png" alt="Saturn Go server panel overview screen showing server resources and inbounds summary" />
+</div>
+
 ## Install and first login
 
 ### One command (fresh server)

@@ -7,10 +7,12 @@ description: Install and use Saturn for Windows (WPF, .NET 10) with Apps & Web p
 A modern, minimal Saturn VPN client for Windows 10/11 (x64) built with **WPF** and **.NET 10**. Current source version: **2.0.1**.
 
 <div class="screenshot-grid">
-  <img src="/images/screenshot-dark.png" alt="Saturn Windows dark theme" />
-  <img src="/images/screenshot-light.png" alt="Saturn Windows light theme" />
-  <img src="/images/screenshot-servers.png" alt="Saturn Windows servers" />
-  <img src="/images/screenshot-routing.png" alt="Saturn Windows routing" />
+  <img src="/images/screenshot-dark.png" alt="Saturn for Windows home screen in dark theme" />
+  <img src="/images/screenshot-connected.png" alt="Saturn for Windows connected over QUIC showing protected status and latency" />
+  <img src="/images/screenshot-light.png" alt="Saturn for Windows home screen in light theme" />
+  <img src="/images/screenshot-servers.png" alt="Saturn for Windows servers list" />
+  <img src="/images/screenshot-routing.png" alt="Saturn for Windows routing rules" />
+  <img src="/images/screenshot-logs.png" alt="Saturn for Windows logs view" />
 </div>
 
 ## Install

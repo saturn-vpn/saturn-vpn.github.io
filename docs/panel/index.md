@@ -8,6 +8,15 @@ description: Self-hosted Python and Go control panels for Saturn endpoints with 
 
 ## What one command gives you
 
+<div class="screenshot-grid-wide">
+  <img src="/images/panel-dashboard.png" alt="Saturn Python control panel dashboard showing service status and node readiness" />
+  <img src="/images/panel-clients.png" alt="Saturn client export page with stable HTTPS share link, deep link, and QR code" />
+</div>
+
+<div class="screenshot-invite-preview">
+  <img src="/images/panel-invite.png" alt="Saturn HTTPS one-click invite page rendered for browsers with QR code and platform download buttons" />
+</div>
+
 With `--domain`, the installer produces a ready-to-use deployment:
 
 - **Panel:** managed HTTPS at `https://<domain>/saturn/`, with generated admin credentials saved to `/root/saturn-signin.txt` (`0600`).

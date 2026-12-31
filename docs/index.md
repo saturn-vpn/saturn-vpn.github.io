@@ -7,16 +7,16 @@ description: Install a private Saturn VPN in one command with managed HTTPS, sha
 hero:
   name: Saturn
   text: One command. One link. One connect button.
-  tagline: Self-hosted VPN with managed HTTPS, stable invite links, and native clients for Windows, macOS, Android, and iOS.
+  tagline: Open-source self-hosted VPN with managed HTTPS, stable invite links, and native clients for Windows, macOS, Android, and iOS.
   image:
     src: /logo.svg
-    alt: Saturn shield logo
+    alt: Saturn ringed planet logo
   actions:
     - theme: brand
-      text: Getting Started
+      text: Get Started
       link: /guide/getting-started
     - theme: alt
-      text: Client Guides
+      text: Download Clients
       link: /clients/
     - theme: alt
       text: GitHub
@@ -28,91 +28,165 @@ features:
     details: Run the installer with --domain to get the panel, managed HTTPS via Caddy, the first Saturn node, an owner client, and a ready invite link.
   - icon: 🔗
     title: Stable Share Links
-    details: Send https://<host>/s/<token>. Browsers see an invite page with Open in Saturn; the Saturn app receives a JSON subscription and updates in place.
-  - icon: 🌙
+    details: Send https://<host>/s/<token>. Browsers see an invite page with Open in Saturn; Saturn apps receive JSON subscriptions and update in place.
+  - icon: 🛡️
     title: SATURN v1.0.1 Protocol
-    details: Rust transport with QUIC/HTTP3 and TCP/TLS H2 fallback, TLS 1.3 channel-bound Ed25519 identity, decoy responders, padding, TUN, and SSRF egress filtering.
+    details: Rust transport with QUIC/HTTP3 and TCP/TLS H2 fallback, TLS 1.3 channel-bound Ed25519 identity, decoy responders, padding, TUN, and SSRF filtering.
   - icon: 🖥️
     title: Four Native Clients
-    details: Windows (WPF), macOS (Avalonia), Android (VpnService), and iOS (NEPacketTunnelProvider), backed by one shared .NET 10 core.
+    details: Windows (WPF), macOS (Avalonia), Android (VpnService), and iOS (NEPacketTunnelProvider), unified by one shared .NET 10 core.
   - icon: 🔀
     title: Routing & Split Tunneling
     details: Ordered domain, keyword, regex, IP/CIDR, port, and process rules, plus Xray routing, geodata, and upstream cascades from the panel.
   - icon: 🔒
     title: Secret Vaults & Revocation
-    details: Profile secrets stay in DPAPI, macOS Keychain, Android Keystore, or iOS Keychain. Rotating a password keeps the link; revoking it invalidates the old token.
+    details: Profile secrets stay in DPAPI, macOS Keychain, Android Keystore, or iOS Keychain. Rotating a password keeps the link; revoking invalidates it.
 ---
 
-## Three steps
+<p class="saturn-eyebrow">Visual Preview</p>
 
-### 1. Owner — install with one command
+## See Saturn in Action
 
-Point your domain at the server, open **TCP 80/443** for Caddy and **TCP + UDP 8443** for the VPN endpoint, then run on Debian or Ubuntu. x86-64 is recommended; ARM64 is supported via the `saturn-linux-aarch64-<tag>.tar.gz` archive (release CI builds both `linux-x86_64` and `linux-aarch64`; check older releases for the asset):
+<p class="saturn-lead">Real screenshots captured directly from the Saturn desktop client, self-hosted control panel, and one-click HTTPS invite page.</p>
+
+<div class="saturn-showcase">
+  <figure class="saturn-shot-card">
+    <img src="/images/screenshot-dark.png" alt="Saturn VPN client home screen in dark theme" loading="lazy" />
+    <figcaption><strong>Kinetic orb (dark)</strong> — one-tap connect with Proxy &amp; Whole Device modes.</figcaption>
+  </figure>
+  <figure class="saturn-shot-card">
+    <img src="/images/screenshot-connected.png" alt="Saturn VPN client connected over QUIC showing protected status and latency" loading="lazy" />
+    <figcaption><strong>Protected (QUIC)</strong> — live throughput, latency indicator, and session timer.</figcaption>
+  </figure>
+  <figure class="saturn-shot-card">
+    <img src="/images/screenshot-light.png" alt="Saturn VPN client home screen in light theme" loading="lazy" />
+    <figcaption><strong>Light theme</strong> — adaptive Dark, Light, and System palettes across clients.</figcaption>
+  </figure>
+</div>
+
+<div class="saturn-showcase-wide">
+  <div class="saturn-stack">
+    <figure class="saturn-shot-card">
+      <img src="/images/panel-dashboard.png" alt="Saturn self-hosted control panel dashboard showing service status and node readiness" loading="lazy" />
+      <figcaption><strong>Self-hosted panel</strong> — service readiness, client access, TLS certificates, Xray routing, backups, and guarded updates.</figcaption>
+    </figure>
+    <figure class="saturn-shot-card">
+      <img src="/images/panel-clients.png" alt="Saturn client export view with stable HTTPS share link, deep link, and local QR code" loading="lazy" />
+      <figcaption><strong>Client export &amp; QR</strong> — one stable revocable <code>/s/&lt;token&gt;</code> link and local QR code per client.</figcaption>
+    </figure>
+  </div>
+  <figure class="saturn-shot-card">
+    <img src="/images/panel-invite.png" alt="Saturn HTTPS one-click invite page with Open in Saturn button, QR code, and platform downloads" loading="lazy" />
+    <figcaption><strong>One-click invite page</strong> — strict CSP, local QR code, copyable link, and direct client downloads.</figcaption>
+  </figure>
+</div>
+
+<p class="saturn-eyebrow">Quick Start</p>
+
+## Deploy in Three Steps
+
+<div class="saturn-steps">
+  <div class="saturn-step-card">
+    <div class="saturn-step-num">01</div>
+    <h3>One-Command Server</h3>
+    <p>Point a domain at your Debian/Ubuntu server, open <strong>TCP 80/443</strong> and <strong>TCP + UDP 8443</strong>, and run the bootstrap installer. It deploys Caddy HTTPS, the first Saturn node, and an <code>owner</code> client.</p>
+  </div>
+  <div class="saturn-step-card">
+    <div class="saturn-step-num">02</div>
+    <h3>One Stable HTTPS Link</h3>
+    <p>Send <code>https://&lt;host&gt;/s/&lt;token&gt;</code> over a trusted channel. Browsers render the invite page with a QR code; Saturn clients fetch the versioned JSON subscription automatically.</p>
+  </div>
+  <div class="saturn-step-card">
+    <div class="saturn-step-num">03</div>
+    <h3>One Connect Button</h3>
+    <p>Install Saturn on Windows, macOS, Android, or iOS, tap <strong>Open in Saturn</strong>, and press <strong>Connect</strong>. Rotate passwords without replacing links, or disable/revoke instantly.</p>
+  </div>
+</div>
 
 ```bash
 curl -fsSL -o /tmp/saturn-bootstrap.sh https://github.com/saturn-vpn/saturn-panel/releases/latest/download/bootstrap.sh
 sudo bash /tmp/saturn-bootstrap.sh --domain panel.example.com
 ```
 
-**What you should see:** installer lines with these keys: `saturn <version> is installed`, `Open in a browser: https://panel.example.com/saturn/`, `Username: admin`, `Password: ...`, `Saved to: /root/saturn-signin.txt`, `First client: owner`, `VPN address: panel.example.com:8443`, `Invite link: https://panel.example.com/s/<token>`, `Open in Saturn: saturn://v1?sub=...`, and `Open TCP 8443 and UDP 8443 in the cloud/host firewall.` The `owner` client and first Saturn node are created automatically.
+Without a domain the panel runs over plain HTTP on port `8080` with a direct `saturn://v1` snapshot link; stable revocable `/s/<token>` share links require HTTPS. See [Getting Started](/guide/getting-started) and [Panel Installation](/panel/installation) for full flags, firewall details, and troubleshooting.
 
-**If it didn't work:** check that DNS points to the server and TCP 80/443 are open (ACME needs both); open TCP and UDP 8443 for the VPN endpoint; if the panel URL does not open, check the host firewall and cloud security group.
+<p class="saturn-eyebrow">Ecosystem</p>
 
-Without a domain the panel runs over plain HTTP at `http://SERVER-IP:8080/saturn/`, the first node listens on TCP/UDP 443, and the installer gives you a direct `saturn://` link. Open TCP 8080 and TCP + UDP 443. Stable invite links require HTTPS and a domain. See [Panel Installation](/panel/installation) for all flags and access modes.
+## Download &amp; Explore
 
-### 2. User — open the link and connect
+<div class="saturn-platforms">
+  <div class="saturn-platform-card">
+    <div class="saturn-platform-head"><strong>Windows</strong><span class="saturn-version">v2.0.1</span></div>
+    <p>WPF (.NET 10) with Apps &amp; Web proxy, Wintun TUN mode, DPAPI vault, split tunneling, and system tray.</p>
+    <div class="saturn-platform-links">
+      <a href="/clients/windows">Guide →</a>
+      <a href="https://github.com/saturn-vpn/saturn-client-windows/releases/latest">Releases</a>
+    </div>
+  </div>
+  <div class="saturn-platform-card">
+    <div class="saturn-platform-head"><strong>macOS</strong><span class="saturn-version">v2.0.1</span></div>
+    <p>Avalonia 11 (.NET 10) for Apple Silicon &amp; Intel with Keychain encryption, LaunchAgent, and DMG/ZIP bundles.</p>
+    <div class="saturn-platform-links">
+      <a href="/clients/macos">Guide →</a>
+      <a href="https://github.com/saturn-vpn/saturn-client-macos/releases/latest">Releases</a>
+    </div>
+  </div>
+  <div class="saturn-platform-card">
+    <div class="saturn-platform-head"><strong>Android</strong><span class="saturn-version">v2.0.1</span></div>
+    <p>Native <code>VpnService</code> + JNI core with Android Keystore, Always-On VPN, TalkBack, and signed APK/AAB.</p>
+    <div class="saturn-platform-links">
+      <a href="/clients/android">Guide →</a>
+      <a href="https://github.com/saturn-vpn/saturn-client-android/releases/latest">Releases</a>
+    </div>
+  </div>
+  <div class="saturn-platform-card">
+    <div class="saturn-platform-head"><strong>iOS</strong><span class="saturn-version">v2.0.1</span></div>
+    <p>UIKit + <code>NEPacketTunnelProvider</code> with <code>SaturnCore.xcframework</code>, Keychain Sharing, and On-Demand.</p>
+    <div class="saturn-platform-links">
+      <a href="/clients/ios">Guide →</a>
+      <a href="https://github.com/saturn-vpn/saturn-client-ios/releases/latest">Releases</a>
+    </div>
+  </div>
+  <div class="saturn-platform-card">
+    <div class="saturn-platform-head"><strong>Control Panel</strong><span class="saturn-version">26.12.29</span></div>
+    <p>Primary Python panel (Caddy HTTPS, Xray routing, TOTP, backups) plus zero-dependency Go multi-inbound panel.</p>
+    <div class="saturn-platform-links">
+      <a href="/panel/">Guide →</a>
+      <a href="https://github.com/saturn-vpn/saturn-panel/releases/latest">Releases</a>
+    </div>
+  </div>
+  <div class="saturn-platform-card">
+    <div class="saturn-platform-head"><strong>SATURN Protocol</strong><span class="saturn-version">v1.0.1</span></div>
+    <p>Rust workspace with QUIC/H3 + TCP/TLS H2 server/client, active-probe decoy, Ed25519 auth, and C-ABI/JNI.</p>
+    <div class="saturn-platform-links">
+      <a href="/protocol/">Spec →</a>
+      <a href="https://github.com/saturn-vpn/saturn/releases/latest">Releases</a>
+    </div>
+  </div>
+</div>
 
-1. Install Saturn from the release page for your platform: [Windows](/clients/windows), [macOS](/clients/macos), [Android](/clients/android), or [iOS](/clients/ios).
-2. Open your share link `https://<host>/s/<token>` on that device and tap **Open in Saturn**, or paste the link into the app. If the owner exported the link in the Python panel, you can also scan the QR code shown on that export or invitation page.
-3. Tap **Connect**.
-
-**What you should see:** an invitation page with **Open in Saturn** in the browser; after opening it, a profile with the client name and one **Connect** button. Approve the system VPN permission once.
-
-**If it didn't work:** install the client first, or copy the link and paste it into the app; a `401`/`403`/`404`/`410` response means the link is disabled or revoked; if the profile loads but Connect fails, ask the owner to open TCP and UDP 8443.
-
-Opening the same link again updates the existing profile instead of creating a duplicate. The app refreshes the subscription immediately, shows the subscription as revoked on HTTP 401/403/404/410, and keeps using the cached profile during a temporary network outage.
-
-### 3. Owner — manage access
-
-Open **Clients**. The table itself shows each client's status and actions, not the invite link: add a client, then press **Export** in its row to reveal the invite link and QR code. In the Go panel, configure **Settings → Share links → Public HTTPS URL** and use **Share link** in the client row.
-
-- **Rotate password** changes the transport credentials but keeps the same `/s/<token>` URL; clients pick up the new settings on refresh.
-- **Disable client** makes the link return `403`; Saturn clients mark the subscription revoked and block connection.
-- **Revoke invite link** (Python) / **Revoke share link** (Go) or **Delete client** invalidates the token (`404` for deleted or revoked links). The next **Export**/**Share link** creates a new link.
-- Treat every share link as a password: send it over a trusted channel, use HTTPS, and never post it publicly.
-
-**What you should see:** the **Clients** table lists username, status, usage (if available), and actions such as **Export** and **Revoke invite link**; the link and QR appear after pressing **Export**. After password rotation the same link keeps working, after disable it returns `403`, and after revoke/delete it returns `404`. Opening the link in a Saturn client refreshes the existing profile in place.
-
-**If it didn't work:** a browser may show a cached page after revoke — verify in the client. A direct `saturn://` link (IP-only mode) is a snapshot and must be reissued when the server changes. After a domain change, old links stay bound to the old host: in the Python panel open the new domain and press **Export** again; in the Go panel update **Settings → Share links → Public HTTPS URL**.
-
-## How one share link works
+## How One Share Link Works
 
 | Request | Response |
 | --- | --- |
-| Browser opens `https://<host>/s/<token>` | Invite page with **Open in Saturn** (`saturn://v1?sub=<encoded share URL>#name`) and copy button; the Python panel also renders a local QR code for the link |
-| Saturn client requests the same URL with `Accept: application/json` | JSON subscription (`version: 1`) with server addresses, pin/certificate, device key, transport, and DNS hints |
-| Client is disabled, expired, or over quota; Inbound disabled | `403` — app marks the subscription revoked and blocks connection |
+| Browser opens `https://<host>/s/<token>` | Invite page with **Open in Saturn** (`saturn://v1?sub=<encoded share URL>#name`) and copy button; the Python panel also renders a local QR code |
+| Saturn client requests with `Accept: application/json` | JSON subscription (`version: 1`) with server addresses, pin/certificate, device key, transport, and DNS hints |
+| Client disabled, expired, or over quota | `403` — app marks the subscription revoked and blocks connection |
 | Stopped Endpoint (Go panel) | `409` — temporary error; client keeps the cached profile |
-| Link is revoked or deleted | `404` (clients also treat `401`/`410` as revoked) |
-| Server address, key, or certificate changes | Same URL; next refresh returns updated settings |
-| Password rotated | Same URL; next refresh returns new credentials |
+| Link revoked or deleted | `404` (clients also treat `401`/`410` as revoked) |
+| Server address, key, certificate, or password rotated | Same URL; next refresh applies updated settings in place |
 
-The Go panel (`saturn-server-panel`) exposes the same `/s/<token>` format on the HTTPS origin configured under **Settings → Share links → Public HTTPS URL** (click **Save public URL**). Changing that URL changes the origin for new and re-issued links; the token stays the same, and the old host keeps working while requests to it reach the panel and the token is not revoked. For a retired or compromised origin, revoke the links. Only the Python panel generates QR codes locally.
+The Go panel (`saturn-server-panel`) exposes the same `/s/<token>` format on the origin configured under **Settings → Share links → Public HTTPS URL**. Only the Python panel generates QR codes locally.
 
-## Ecosystem
+## Repositories &amp; License
 
-Versions below are the source versions in each repository's `main` branch; downloadable artifacts and their checksums are listed on each repository's Releases page.
-
-| Component | Repository | Version | Stack | Docs |
+| Component | Repository | Version | Stack | License |
 | --- | --- | --- | --- | --- |
-| **SATURN Protocol** | [saturn-vpn/saturn](https://github.com/saturn-vpn/saturn) | `v1.0.1` | Rust, QUIC/H3 + TCP/TLS H2, Ed25519, TUN | [Protocol →](/protocol/) |
-| **Control Panel** | [saturn-vpn/saturn-panel](https://github.com/saturn-vpn/saturn-panel) | `26.12.29` | Python panel + Go `saturn-server-panel` | [Panel →](/panel/) |
-| **Windows Client** | [saturn-vpn/saturn-client-windows](https://github.com/saturn-vpn/saturn-client-windows) | `v2.0.1` | .NET 10, WPF, Wintun, DPAPI | [Windows →](/clients/windows) |
-| **macOS Client** | [saturn-vpn/saturn-client-macos](https://github.com/saturn-vpn/saturn-client-macos) | `v2.0.1` | .NET 10, Avalonia 11, Keychain | [macOS →](/clients/macos) |
-| **Android Client** | [saturn-vpn/saturn-client-android](https://github.com/saturn-vpn/saturn-client-android) | `v2.0.1` | .NET 10 Android, `VpnService`, Keystore | [Android →](/clients/android) |
-| **iOS Client** | [saturn-vpn/saturn-client-ios](https://github.com/saturn-vpn/saturn-client-ios) | `v2.0.1` | .NET 10 iOS, `NEPacketTunnelProvider` | [iOS →](/clients/ios) |
-| **Shared Client Core** | [saturn-vpn/saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) | `v2.0.1` | Portable `net10.0` libraries | [Shared Core →](/clients/shared-core) |
-
-## License
-
-SATURN protocol and the native clients are MIT-licensed. `saturn-panel` is Apache-2.0 licensed.
+| **SATURN Protocol** | [saturn-vpn/saturn](https://github.com/saturn-vpn/saturn) | `v1.0.1` | Rust, QUIC/H3 + TCP/TLS H2, Ed25519, TUN | MIT |
+| **Control Panel** | [saturn-vpn/saturn-panel](https://github.com/saturn-vpn/saturn-panel) | `26.12.29` | Python panel + Go `saturn-server-panel` | Apache-2.0 |
+| **Shared Client Core** | [saturn-vpn/saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) | `v2.0.1` | Portable `net10.0` libraries | MIT |
+| **Windows Client** | [saturn-vpn/saturn-client-windows](https://github.com/saturn-vpn/saturn-client-windows) | `v2.0.1` | .NET 10, WPF, Wintun, DPAPI | MIT |
+| **macOS Client** | [saturn-vpn/saturn-client-macos](https://github.com/saturn-vpn/saturn-client-macos) | `v2.0.1` | .NET 10, Avalonia 11, Keychain | MIT |
+| **Android Client** | [saturn-vpn/saturn-client-android](https://github.com/saturn-vpn/saturn-client-android) | `v2.0.1` | .NET 10 Android, `VpnService`, Keystore | MIT |
+| **iOS Client** | [saturn-vpn/saturn-client-ios](https://github.com/saturn-vpn/saturn-client-ios) | `v2.0.1` | .NET 10 iOS, `NEPacketTunnelProvider` | MIT |
+| **Documentation** | [saturn-vpn/saturn-vpn.github.io](https://github.com/saturn-vpn/saturn-vpn.github.io) | — | VitePress | MIT |

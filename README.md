@@ -35,6 +35,12 @@ npm run docs:build
 
 `npm run docs:check-links` validates relative links, root-relative docs paths, and heading anchors in the Markdown sources. The deploy workflow runs it before building the site.
 
+## Highlights
+
+- **Flagship landing page** — live client/panel/invite visual showcases, 3-step deployment flow, platform download cards, and share-link lifecycle table
+- **Per-page SEO** — unique canonical URLs, Open Graph/Twitter cards, `og:image` dimensions, JSON-LD `SoftwareApplication`, `sitemap.xml`, and `robots.txt`
+- **Accessibility & themes** — adaptive dark/light cosmic palette, `:focus-visible` outlines, reduced-motion support, and responsive mobile-first grids
+
 ## Coverage
 
 - **Guide** — Getting Started (server owner, user, access management), Architecture, Security Model

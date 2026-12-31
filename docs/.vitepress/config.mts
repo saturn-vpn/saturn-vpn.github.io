@@ -17,7 +17,7 @@ function getCleanPath(relativePath: string): string {
 
 export default defineConfig({
   title: 'Saturn',
-  description: 'Open-source VPN ecosystem — SATURN v1.0 protocol, one-command self-hosted panel, stable share links, and native clients for Windows, macOS, Android, and iOS.',
+  description: 'Open-source VPN ecosystem — SATURN v1.0.1 protocol, one-command self-hosted panel, stable share links, and native clients for Windows, macOS, Android, and iOS.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
@@ -27,10 +27,14 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0B0F1A' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Saturn' }],
     ['meta', { property: 'og:image', content: `${siteUrl}/og-image.png` }],
+    ['meta', { property: 'og:image:width', content: '1280' }],
+    ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { property: 'og:image:alt', content: 'Saturn — Open-source VPN ecosystem' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${siteUrl}/og-image.png` }],
     [
@@ -40,10 +44,11 @@ export default defineConfig({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: 'Saturn',
+        softwareVersion: '1.0.1',
         applicationCategory: 'SecurityApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, iOS',
         url: `${siteUrl}/`,
-        description: 'Open-source VPN ecosystem combining the SATURN v1.0 protocol, saturn-panel, stable share links, and native clients for Windows, macOS, Android, and iOS.',
+        description: 'Open-source VPN ecosystem combining the SATURN v1.0.1 protocol, saturn-panel, stable share links, and native clients for Windows, macOS, Android, and iOS.',
         license: 'https://opensource.org/licenses/MIT',
         codeRepository: orgUrl,
       }),
@@ -88,7 +93,7 @@ export default defineConfig({
         text: 'Releases',
         items: [
           { text: 'SATURN Protocol (v1.0.1)', link: `${orgUrl}/saturn/releases/latest` },
-          { text: 'Saturn Panel', link: `${orgUrl}/saturn-panel/releases/latest` },
+          { text: 'Saturn Panel (26.12.29)', link: `${orgUrl}/saturn-panel/releases/latest` },
           { text: 'Windows Client (v2.0.1)', link: `${orgUrl}/saturn-client-windows/releases/latest` },
           { text: 'macOS Client (v2.0.1)', link: `${orgUrl}/saturn-client-macos/releases/latest` },
           { text: 'Android Client (v2.0.1)', link: `${orgUrl}/saturn-client-android/releases/latest` },
